@@ -89,7 +89,9 @@ services:
       LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_INIT_USER_PASSWORD:-}
 
   clickhouse:
-    image: docker.io/clickhouse/clickhouse-server
+    # Pinned (2026-11-30): 25.8 is a ClickHouse LTS line; a floating tag can jump a
+    # major version under a stack that was only ever verified on the one it pulled first.
+    image: docker.io/clickhouse/clickhouse-server:25.8.33.6
     restart: always
     user: "101:101"
     environment:
@@ -114,7 +116,9 @@ services:
       start_period: 1s
 
   minio:
-    image: cgr.dev/chainguard/minio
+    # Chainguard's free images publish only :latest, so this is pinned by digest
+    # (latest as of 2026-11-30). Re-pin deliberately; do not drop back to the bare tag.
+    image: cgr.dev/chainguard/minio@sha256:fdbc0d5b977a24ad86a8525f49c6bec64fe869742f92b9009957e67f80729ae4
     restart: always
     entrypoint: sh
     # create the 'langfuse' bucket before starting the service

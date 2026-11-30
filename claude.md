@@ -15,34 +15,44 @@ engineering → 04 evals.
   the git history plus the status block below as the progress record. The open
   gap list lives in `docs/WALKTHROUGH.md` §7.
 
-Status at last update (2026-10-08): **the whole series (foundation + notebooks
-00–04) is complete**, each verified live end-to-end with zero cell errors.
+Status at last update (2026-11-30): **the whole series (foundation + notebooks
+00–04) is built**; notebooks 03 and 04 are owed live passes (below).
 Phase 04 (evals) runs its five evals as Langfuse datasets with scored traces via
-the 4.x Experiments API; the local Langfuse stack must be up (see below).
-Strength-based card consolidation — once the only deferred item — was built
-2026-07-25 (notebook 03 §4b).
+the Experiments API; the local Langfuse stack must be up (see below).
 
-Live-verification currency, which drifts as notebooks change: nb03 re-verified
-2026-10-08 (0 cell errors, 27 green checks, `LANGFUSE_MODE=off`; the §6 offload×promotion
-section and its 2 checks were cut 2026-10-22 and the season grew to 96 turns the same day, so
-nb03 is owed a fresh live pass), nb01 **2026-10-19: 0 cell errors, 30 green
-checks** (`LANGFUSE_MODE=off`),
-nb02 **2026-10-19 (final, with the §2 clean-slate reset): 0 cell errors, 32 green
-checks** (`LANGFUSE_MODE=off`, 37 cells); reset cleared 12 stale memories, recall and the
-briefing then showed only this run's pier-2 notes; nb00 2026-07-25. That nb03 pass is the first since the
-2026-08-10 `merge_card` strength fix and confirms §4b live: the facts list grows
-to 10 then *shrinks* to 6 as gist absorbs 4 evicted facts, holding ~4.2k against
-the 4000-char ceiling while the additive card runs to 14.7k, with no planted fact
-fully lost. **nb04 has not been re-run since 2026-07-24** and now carries fixes
-to evals 3 and 5 (2026-10-08) verified only offline against synthetic results, so
-it is still owed a live pass (needs the Langfuse stack up). Exception: eval 1 was
-rewritten 2026-10-19 to grade nb02's real gate (the SDK's extraction under the shared
-`promote.CURATION_INSTRUCTIONS`, in sandbox user `_eval_promotion`) and passed live
-through Langfuse: precision 1.00, recall 1.00, every kept note one verbatim memory.
+Notebook 03 was rewritten 2026-10-21/22: the hand-rolled `HARNESS_CARD`
+compaction and the strength-based card (old §4b) are gone. It posts a 96-turn
+season (7 planted facts: 3 loud, 3 quiet, 1 verbatim; drift; decoys) into
+notebook 02's store under user `inspection-season`, probes the store's running
+summary / retrieved memories / context card, and falls back to memory search,
+then the verbatim transcript. 2026-11-30 followed through: the card helpers
+(`render_card`, `merge_card`, `fact_strength`, `select_for_eviction`,
+`fact_status`, `card_fidelity`, `compaction_due`) were deleted from `context.py`,
+which now holds only the offload helpers; nb04 evals 4 and 5 were ported to read
+nb03's season thread (nb04 now `require`s 03) - eval 4 scores the card alone
+(loud facts must survive) and card + tiered fallback (all 7 must be recovered);
+eval 5 compares card / tiered / transcript / stateless, and its check is tiered
+cheaper per correct than transcript. Those pass bars are **uncalibrated** - set
+from the design, not a live run. `run_eval` now archives Langfuse dataset items a
+previous version created and clears the eval's `HARNESS_EVAL` rows first.
 
-Remaining work is tracked in `docs/WALKTHROUGH.md` §7 (two open gaps: nb03
-`fact_status` id matching, nb00's false-green Langfuse check) plus the deferred `tools_sha`
-skill-freshness redesign and its notebook-04 stale-skill eval.
+Live-verification currency, which drifts as notebooks change: **nb03 has not run
+live since its rewrite** (last pass 2026-10-08, on the old design); nb01
+**2026-10-19: 0 cell errors, 30 green checks** (`LANGFUSE_MODE=off`), nb02
+**2026-10-19 (final, with the §2 clean-slate reset): 0 cell errors, 32 green
+checks** (`LANGFUSE_MODE=off`, 37 cells); nb00 2026-07-25 (its Langfuse check was
+fixed 2026-11-30 - `auth_check()`, grey *skipped* when off - and has not run
+since). **nb04 has not had a full live pass since 2026-07-24**; evals 4 and 5 are
+new code, and the eval 3/5 fixes of 2026-10-08 were verified only offline.
+Exception: eval 1 was rewritten 2026-10-19 to grade nb02's real gate (the SDK's
+extraction under the shared `promote.CURATION_INSTRUCTIONS`, in sandbox user
+`_eval_promotion`) and passed live through Langfuse: precision 1.00, recall 1.00,
+every kept note one verbatim memory. Run order for the owed passes: nb03 first
+(nb04 reads its season thread), then nb04 with the Langfuse stack up.
+
+Remaining work is tracked in `docs/WALKTHROUGH.md` §7: no open gaps besides the
+owed live passes; the deferred `tools_sha` skill-freshness redesign and its
+notebook-04 stale-skill eval stay deferred (decided 2026-11-30).
 
 Assertion design is its own failure mode, twice now: notebook 03 §5 failed live
 on a *lexical sort over four tied finding_ids* while the mechanism under test
@@ -144,14 +154,10 @@ All work is on `main`; the `foundation` branch is history.
 
 ## Known carry-overs / untested
 
-- **Strength-based card consolidation: BUILT** (2026-07-25, live-verified then —
-  but that pass predates the 2026-08-10 `merge_card` strength fix, so §4b's
-  reinforcement curve has not been seen live in its corrected form).
-  Helpers `fact_strength` / `select_for_eviction` / `fact_status` in
-  `context.py`; demonstrated in notebook 03 §4b. The additive card (§3) is kept
-  on purpose as the "never compresses" setup; §4b adds a ceiling + reinforcement
-  + gist eviction that holds ~4k while additive runs to ~16k, scored three-way
-  (verbatim/gist/lost). Design write-up remains in the spec.
+- **Strength-based card consolidation: REMOVED** (2026-11-30). Built 2026-07-25 as
+  notebook 03 §4b; nb03's rewrite onto the store's own summary and context card
+  dropped it, and its `context.py` helpers and tests were deleted. The design
+  write-up remains in the spec; git history has the code.
 - **RESOLVED 2026-10-08: `GRANT CREATE TRIGGER TO ANANT` is in place**, and the
   `CITY_` store now runs at schema v13 with `CITY_MEMORY_LINK` +
   `CITY_MEMORY_LINK_DELETE_TRG`. Getting there cost two failed runs and is worth
@@ -192,4 +198,7 @@ All work is on `main`; the `foundation` branch is history.
   moby:false, dropped ollama devcontainer feature).
 - Confirm the Ollama `qwen3` tag supports tool calling.
 - Consider parameterizing `state.REGISTRY` vs static EMBED_MODEL.
-- Unpinned clickhouse/minio images; NEXTAUTH_URL port-forward README note.
+- Langfuse compose images pinned 2026-11-30: ClickHouse `25.8.33.6` (LTS line),
+  MinIO by digest (Chainguard's free images publish only `:latest`). The pinned
+  stack has not been brought up yet; the nb04 live pass is its first run.
+- NEXTAUTH_URL port-forward README note (not done).

@@ -98,19 +98,25 @@ cells.append(nbf.v4.new_markdown_cell(
     "docker-compose.langfuse.override.yml up -d`); `off` skips this section."
 ))
 cells.append(nbf.v4.new_code_cell(
+    "from cityops_harness.checks import skip\n"
     "from cityops_harness.tracing import init_tracing\n"
     "\n"
     "handler = init_tracing(settings)\n"
     "if handler is None:\n"
-    "    ok(\"Langfuse off - skipping\")\n"
+    "    skip(\"Langfuse off (LANGFUSE_MODE=off) - not checked; notebook 04 will need it\")\n"
     "else:\n"
-    "    traced = chat_model(settings).invoke(\n"
-    "        \"Say: traced\", config={\"callbacks\": [handler]}\n"
-    "    )\n"
     "    from langfuse import get_client\n"
-    "    get_client().flush()\n"
-    "    ok(f\"trace sent to Langfuse ({settings.langfuse_mode}) - \"\n"
-    "       \"check the UI for a '00_setup' trace\")"
+    "    lf = get_client()\n"
+    "    # flush() never raises, so it proves nothing. auth_check() makes a real call with\n"
+    "    # the configured keys: wrong keys, or a local stack that is not up, fail here.\n"
+    "    try:\n"
+    "        authed, why = lf.auth_check(), \"\"\n"
+    "    except Exception as e:\n"
+    "        authed, why = False, f\" ({type(e).__name__}: {e})\"\n"
+    "    check(authed, f\"Langfuse ({settings.langfuse_mode}) accepts the configured keys{why}\")\n"
+    "    chat_model(settings).invoke(\"Say: traced\", config={\"callbacks\": [handler]})\n"
+    "    lf.flush()\n"
+    "    ok(\"trace sent - check the Langfuse UI for it\")"
 ))
 
 cells.append(nbf.v4.new_markdown_cell("## 5 · Summary"))

@@ -6,6 +6,7 @@ import html
 
 _GREEN = "#1a7f37"
 _RED = "#cf222e"
+_GREY = "#6e7781"
 
 
 def _render(symbol: str, color: str, msg: str) -> str:
@@ -26,6 +27,13 @@ def _display(html_str: str) -> None:
 
 def ok(msg: str) -> str:
     out = _render("✓", _GREEN, msg)
+    _display(out)
+    return out
+
+
+def skip(msg: str) -> str:
+    """Neither green nor red: the check did not run, so it must not read as a pass."""
+    out = _render("–", _GREY, msg)
     _display(out)
     return out
 
