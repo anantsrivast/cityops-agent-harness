@@ -2,7 +2,8 @@
 
 A detailed, plain-language reference for `01_self_improving_copilot`. The code
 interlocks a lot of small functions; this document is the map. Read it beside the
-notebook.
+notebook. For a cell-by-cell account of what each code cell does, see
+[`notebook-01-code-walkthrough.md`](notebook-01-code-walkthrough.md).
 
 > **The one-sentence version:** a deliberately *simple* inspection agent runs
 > tasks, and a *harness* wrapped around it captures what it did, verifies the work
