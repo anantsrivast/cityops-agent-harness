@@ -8,7 +8,8 @@ from cityops_harness.improve import (
 
 def test_merge_decision_bands():
     assert merge_decision(0.05) == "merge"
-    assert merge_decision(0.15) == "ask"      # boundary joins the gray band
+    assert merge_decision(0.19) == "merge"    # same-asset paraphrase auto-merges
+    assert merge_decision(0.22) == "ask"      # boundary joins the gray band
     assert merge_decision(0.30) == "ask"
     assert merge_decision(0.40) == "ask"      # boundary still gray
     assert merge_decision(0.41) == "new"

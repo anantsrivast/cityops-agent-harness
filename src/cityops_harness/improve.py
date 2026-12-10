@@ -103,10 +103,14 @@ def trajectory_to_text(
 
 
 def merge_decision(
-    distance: float, merge_below: float = 0.15, new_above: float = 0.40
+    distance: float, merge_below: float = 0.22, new_above: float = 0.40
 ) -> str:
     """Gray-band intent dedup: certain merges and certain news are decided by
-    embedding distance alone; the band in between gets an LLM same-task check."""
+    embedding distance alone; the band in between gets an LLM same-task check.
+
+    merge_below=0.22 was calibrated on notebook 01's demo intents: a same-asset
+    paraphrase sits at ~0.19 (auto-merge), while the nearest different-procedure
+    task on the same asset sits at ~0.26 (still goes to the LLM)."""
     if distance < merge_below:
         return "merge"
     if distance <= new_above:
