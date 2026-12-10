@@ -65,3 +65,37 @@ def test_cli_converts_complete_to_todo(tmp_path):
     )
     student = json.loads((tmp_path / "01_demo_todo.ipynb").read_text())
     assert "keep = [" not in "".join(student["cells"][0]["source"])
+
+
+def test_stripped_blocks_still_parse():
+    # a solution that is a block's whole body must leave a statement behind
+    import ast
+    src = ("def f(x):\n"
+           "    if x:\n"
+           "        # TODO-SOLUTION-START\n"
+           "        return 1\n"
+           "        # TODO-SOLUTION-END\n"
+           "    return 0\n")
+    ast.parse(strip_solutions(src))
+    ast.parse(strip_solutions(SRC))
+
+
+def test_to_student_solution_cells_collapsed_under_todo_cells():
+    nb = _nb([
+        {"cell_type": "code", "id": "abc", "source": SRC.splitlines(keepends=True),
+         "metadata": {}, "outputs": [], "execution_count": 1},
+        {"cell_type": "code", "id": "def", "source": ["x = 1\n"],
+         "metadata": {}, "outputs": [], "execution_count": 2},
+    ])
+    out = to_student(nb, solution_cells=True)["cells"]
+    assert [c.get("id") for c in out] == ["abc", "abc-solution", "def"]
+    sol = out[1]
+    assert sol["metadata"]["jupyter"]["source_hidden"] is True
+    assert "keep = [" in "".join(sol["source"])           # full answer present
+    assert "keep = [" not in "".join(out[0]["source"])    # TODO cell still stripped
+
+
+def test_to_student_no_solution_cells_by_default():
+    nb = _nb([{"cell_type": "code", "source": SRC.splitlines(keepends=True),
+               "metadata": {}, "outputs": [], "execution_count": 1}])
+    assert len(to_student(nb)["cells"]) == 1
