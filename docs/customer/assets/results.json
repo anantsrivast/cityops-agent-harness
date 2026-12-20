@@ -3,7 +3,7 @@
   "rank": "ranked 1st",
   "note": "Also 1st for 8 other questions it was never tuned on (§4)"
  },
- "intro": "Region index only (step 2; no scene graph, no VLM verification), 10 public photos, nine questions written before the run. The same code, schema and settings served every question. Scores are SigLIP2 probabilities for the weakest phrase in the question.",
+ "intro": "Only the region index was measured (step 2): no scene graph, no relations, no VLM verification. 10 public photos, nine questions written before the run, identical code and settings for every question. Scores are SigLIP2 probabilities for the weakest phrase in the question.",
  "rows": [
   {
    "q": "white truck and fire",

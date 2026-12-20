@@ -182,24 +182,38 @@ bullets([
      "like an object. Each crop is embedded, so any phrase can later be matched against "
      "any region, including things no one thought to label."),
     ("Scene graph (open vocabulary). ", "A vision-language model (VLM) lists the objects it "
-     "sees as free-form phrases with attributes and relations. Phrases are embedded, so "
-     "“lorry” finds “truck”."),
-    ("Compose, then verify. ", "An LLM splits the question into one phrase per object. SQL "
-     "keeps images where every phrase matches a region or object, ranks them by the weakest "
-     "match, and a VLM checks the top results against the exact question."),
+     "sees as free-form phrases, with attributes and relations between them. Phrases are "
+     "embedded, so “lorry” finds “truck”."),
+    ("Compose, then verify. ", "An LLM splits the question into one phrase per object, plus "
+     "any relations. SQL keeps images where every phrase matches a region or an object and "
+     "every relation exists, ranks them by the weakest match, and a VLM checks the top "
+     "results against the exact question."),
 ])
+para("The two indexes divide the work:", after=3)
+table(["", "Region index (visual)", "Scene graph (text, from the VLM)"],
+      [["Good at", "Things nobody named; appearance; small objects",
+        "Relations; states (“parked”, “without a hard hat”); counts; synonyms"],
+       ["Used for", "Matching a phrase", "Matching a phrase, relation checks, counting"]],
+      [2.4, 6.6, 8.0])
+para("Either index can satisfy a phrase. Relations and counts come only from the scene graph. "
+     "For example, with two photos that both show a white truck, “white truck next to fire” "
+     "needs a stored relation such as `truck —next to→ flames`. A photo where the truck only "
+     "stands near light smoke has no such relation, so it is excluded even if its smoke "
+     "scored close to “fire”.", after=6)
 table(["Question", "Plan the LLM produces"],
       [["“white truck and fire”", "must: [white truck, fire]"],
        ["“blue dump truck parked near cable reels”", "must: [blue dump truck, cable reels]"],
        ["“scaffolding at site 12, no safety netting”", "must: [scaffolding] · must_not: [safety netting] · metadata: {site: 12}"],
+       ["“worker standing on scaffolding”", "must: [worker, scaffolding] · relations: [worker — standing on — scaffolding]"],
        ["“how many images showed a crane this month?”", "must: [crane] · since_days: 30 · op: count"]],
       [7.0, 10.0])
 
 # 3 -------------------------------------------------------------------------- #
 doc.add_heading("3. Implementation steps", level=1)
 para("Code targets Oracle Database 23ai (`VECTOR` type, in-database ONNX text embeddings) and "
-     "open Hugging Face models. The VLM is any vendor's model through LiteLLM. Step 2 was "
-     "run on the test images (§4); the SQL and VLM calls are a reference implementation.",
+     "open Hugging Face models. The VLM is any vendor's model through LiteLLM. Only step 2 "
+     "was run (§4). The scene graph, relations, SQL and VLM calls are a reference "
+     "implementation, not yet measured.",
      size=9.5, color=MUTED)
 
 doc.add_heading("Step 1: Schema (domain-neutral)", level=2)
@@ -222,8 +236,10 @@ code("store.py")
 
 doc.add_heading("Step 5: Plan, search, verify", level=2)
 para("One SQL template serves every question: one best-region and one best-object score per "
-     "phrase, a filter that requires every `must` phrase, and a ranking by the weakest one. At "
-     "large scale, first pre-select candidates per phrase with the vector indexes.")
+     "phrase, a filter that requires every `must` phrase, an `EXISTS` check per relation "
+     "(subject, object and verb all matched by meaning), and a ranking by the weakest phrase. "
+     "Counts sum scene-graph objects. At large scale, first pre-select candidates per phrase "
+     "with the vector indexes.")
 code("query.py")
 
 doc.add_heading("Step 6: Standing queries and learning", level=2)

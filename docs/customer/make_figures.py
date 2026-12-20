@@ -59,7 +59,7 @@ def architecture():
     arrow(ax, (xi + wi, ys[4] + h / 2), (xs, 1.85))
 
     query = ["Question in plain language",
-             "Plan: one phrase per object\n(must / must-not / filters)",
+             "Plan: one phrase per object\n(must / must-not / relations)",
              "Match every phrase to a region\nor object in the same image",
              "Verify top results against\nthe exact question (VLM)",
              "Answer + evidence\nor “no match”"]

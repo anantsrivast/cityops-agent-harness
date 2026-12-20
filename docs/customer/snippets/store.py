@@ -18,6 +18,7 @@ def ingest(conn, image_id, captured_at, path, img, metadata: dict):
                             VECTOR_EMBEDDING({TEXT_MODEL} USING :3 AS data))""",
             [(image_id, o["id"], o["phrase"], json.dumps(o.get("attributes", {})))
              for o in g["objects"]])
-        cur.executemany("INSERT INTO image_relation VALUES (:1, :2, :3, :4)",
+        cur.executemany(f"""INSERT INTO image_relation VALUES (:1, :2, :3, :4,
+                            VECTOR_EMBEDDING({TEXT_MODEL} USING :3 AS data))""",
             [(image_id, r["subject"], r["predicate"], r["object"]) for r in g["relations"]])
     conn.commit()

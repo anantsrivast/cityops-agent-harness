@@ -32,10 +32,11 @@ CREATE TABLE image_object (
 );
 
 CREATE TABLE image_relation (
-  image_id    VARCHAR2(64) REFERENCES image,
-  subject_id  NUMBER,
-  predicate   VARCHAR2(100),               -- "next to", "on top of", "operating"
-  object_id   NUMBER
+  image_id             VARCHAR2(64) REFERENCES image,
+  subject_id           NUMBER,
+  predicate            VARCHAR2(100),      -- "next to", "on top of", "operating"
+  object_id            NUMBER,
+  predicate_embedding  VECTOR(384, FLOAT32) -- so "beside" matches "next to"
 );
 
 CREATE VECTOR INDEX image_region_idx ON image_region (embedding)
