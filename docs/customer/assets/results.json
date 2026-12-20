@@ -1,7 +1,7 @@
 {
  "headline": {
   "rank": "ranked 1st",
-  "note": "Also 1st for 8 other questions it was never tuned on (§4)"
+  "note": "Also 1st for 8 other questions it was never tuned on (§5)"
  },
  "intro": "Only the region index was measured (step 2): no scene graph, no relations, no VLM verification. 10 public photos, nine questions written before the run, identical code and settings for every question. Scores are SigLIP2 probabilities for the weakest phrase in the question.",
  "rows": [

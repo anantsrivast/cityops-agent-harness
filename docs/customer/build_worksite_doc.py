@@ -157,7 +157,7 @@ table(["Approach", "Matching image", "What went wrong"],
       [["CLIP ViT-B/32, whole image", "ranked 3rd of 8", "Two images without fire ranked 1st and 2nd"],
        ["CLIP ViT-L/14, larger model ¹", "ranked 4th of 8", "A yellow truck scored P(white truck) = 0.90"],
        ["SigLIP2, stronger model ¹", "ranked 3rd of 8", "“White” still not attached to the truck"],
-       ["This design: region index (§3)", RESULTS["headline"]["rank"], RESULTS["headline"]["note"]]],
+       ["This design: region index (§4)", RESULTS["headline"]["rank"], RESULTS["headline"]["note"]]],
       [5.6, 3.4, 8.0], highlight_last=True)
 para("¹ With prompt engineering and image tiling applied.", size=8.5, color=MUTED, after=6)
 para("The cause is structural: **one vector per image**. A bigger model doesn't change that:".replace("**", ""), after=3)
@@ -195,11 +195,8 @@ table(["", "Region index (visual)", "Scene graph (text, from the VLM)"],
         "Relations; states (“parked”, “without a hard hat”); counts; synonyms"],
        ["Used for", "Matching a phrase", "Matching a phrase, relation checks, counting"]],
       [2.4, 6.6, 8.0])
-para("Either index can satisfy a phrase. Relations and counts come only from the scene graph. "
-     "For example, with two photos that both show a white truck, “white truck next to fire” "
-     "needs a stored relation such as `truck —next to→ flames`. A photo where the truck only "
-     "stands near light smoke has no such relation, so it is excluded even if its smoke "
-     "scored close to “fire”.", after=6)
+para("Either index can satisfy a phrase. Relations and counts come only from the scene "
+     "graph. §3 follows one question through both.", after=6)
 table(["Question", "Plan the LLM produces"],
       [["“white truck and fire”", "must: [white truck, fire]"],
        ["“blue dump truck parked near cable reels”", "must: [blue dump truck, cable reels]"],
@@ -209,10 +206,66 @@ table(["Question", "Plan the LLM produces"],
       [7.0, 10.0])
 
 # 3 -------------------------------------------------------------------------- #
-doc.add_heading("3. Implementation steps", level=1)
+WX = json.loads((HERE / "assets" / "worked_example.json").read_text())
+A, B = WX["photos"]
+pa = {k: v["p"] for k, v in A["best"].items()}
+pb = {k: v["p"] for k, v in B["best"].items()}
+sa, sb = min(pa["a white truck"], pa["fire"]), min(pb["a white truck"], pb["fire"])
+CUT = 0.01
+
+doc.add_heading("3. Worked example: “white truck and fire”", level=1)
+para("Take the two photos from Figure 1 and follow the question through the system. Every "
+     "number in this section was measured with the code in §4, except where it is marked "
+     "illustrative.")
+
+doc.add_heading("Ingest: done once, before anyone asks", level=2)
+para(f"Each photo is cut into {A['n_regions']} regions: the whole frame, four tiles, and the "
+     "boxes the proposer considers object-like. It knows no words such as “truck” or “fire”. "
+     "Every crop gets its own vector. The flames in photo A are now a picture of flames, no "
+     "longer a few percent of a road scene.")
+figure(ASSETS / "worked_example.png",
+       "Figure 3. Of all the regions in each photo, the ones that best match each phrase, "
+       "with their probabilities.", width_cm=14.5)
+
+doc.add_heading("Plan, then score", level=2)
+para("The LLM turns the question into one phrase per object: "
+     "`{\"must\": [\"white truck\", \"fire\"]}`. Each photo keeps its best-matching region per "
+     "phrase. The photo's score is its weaker phrase, because it has to contain both.")
+verdict = lambda x: "passes" if x >= CUT else "excluded"
+table(["", "“white truck”", "“fire”", "Photo score (weaker)", f"At REGION_P = {CUT}"],
+      [["Photo A (car fire)", f"{pa['a white truck']:.3f}", f"{pa['fire']:.3f}", f"{sa:.3f}", verdict(sa)],
+       ["Photo B (burnt truck)", f"{pb['a white truck']:.3f}", f"{pb['fire']:.3f}", f"{sb:.3f}", verdict(sb)]],
+      [3.6, 2.8, 2.6, 3.6, 3.4])
+para(f"Whole-image CLIP ranked photo B first. Here “fire” is compared with the flame crop "
+     f"alone, and photo B has no flames anywhere, so its best “fire” region scores "
+     f"{pb['fire']:.3f} against {pa['fire']:.3f} for photo A. The absolute values are small; "
+     "what matters is that each one is decided by the right part of the right photo.")
+
+doc.add_heading("Scene graph and relations (illustrative: VLM not run)", level=2)
+para("For photo A, the VLM would store objects such as `1: white pickup truck`, "
+     "`2: car engulfed in flames` and `3: black smoke plume`, and relations such as "
+     "`1 —behind→ 2`. Asking “white truck **next to** fire” adds a relation to the plan. Photo A "
+     "passes only if a stored relation matches truck, a verb close to “next to” and fire. "
+     "Either index can satisfy a phrase, but only the scene graph can satisfy a relation."
+     .replace("**", ""))
+
+doc.add_heading("Verify and answer", level=2)
+para("The surviving photo and the exact question go to the VLM, which replies "
+     "`{\"match\": \"yes\", \"evidence\": \"white pickups on the left, a burning car ahead\"}`. "
+     "The answer is photo A, shown with the boxes from Figure 3. If nothing had survived, the "
+     "answer would be “no match”, not the nearest photo.")
+
+doc.add_heading("Same code, different question", level=2)
+bd_a, bd_b = pa["a blue dump truck"], pb["a blue dump truck"]
+para(f"Ask “blue dump truck” of the same two photos and nothing changes but the phrase: photo B "
+     f"scores {bd_b:.3f}, photo A {bd_a:.3f}, and the ranking flips. No new column, label list "
+     "or threshold.")
+
+# 4 -------------------------------------------------------------------------- #
+doc.add_heading("4. Implementation steps", level=1)
 para("Code targets Oracle Database 23ai (`VECTOR` type, in-database ONNX text embeddings) and "
      "open Hugging Face models. The VLM is any vendor's model through LiteLLM. Only step 2 "
-     "was run (§4). The scene graph, relations, SQL and VLM calls are a reference "
+     "was run (§5). The scene graph, relations, SQL and VLM calls are a reference "
      "implementation, not yet measured.",
      size=9.5, color=MUTED)
 
@@ -223,7 +276,7 @@ doc.add_heading("Step 2: Region proposals and crop embeddings", level=2)
 para("OWLv2's objectness head scores “is this an object?” without any label list. Add the "
      "whole frame and four tiles so scene-level phrases (“highway”, “smoke in the distance”) "
      "have somewhere to match. SigLIP2 returns a sigmoid probability, so one global, low "
-     "threshold serves every phrase (see §4 for why it must be low).")
+     "threshold serves every phrase (see §5 for why it must be low).")
 code("regions.py")
 
 doc.add_heading("Step 3: Open-vocabulary scene graph", level=2)
@@ -256,16 +309,16 @@ para("Label about 200 of your own images and write about 50 question/answer sets
      "it. Set `REGION_P` and `OBJECT_COS` once, globally, as low as recall needs. Never per "
      "object type: that would bring the fixed vocabulary back.")
 
-# 4 -------------------------------------------------------------------------- #
-doc.add_heading("4. Results on the test images", level=1)
+# 5 -------------------------------------------------------------------------- #
+doc.add_heading("5. Results on the test images", level=1)
 para(RESULTS["intro"], after=4)
 table(["Question", "Expected", "Returned (region index only)", ""],
       [[r["q"], r["expected"], r["returned"], r["verdict"]] for r in RESULTS["rows"]],
       [4.6, 3.8, 6.8, 1.8])
 para(RESULTS["takeaway"], after=6)
 
-# 5 -------------------------------------------------------------------------- #
-doc.add_heading("5. Decisions to make", level=1)
+# 6 -------------------------------------------------------------------------- #
+doc.add_heading("6. Decisions to make", level=1)
 table(["Decision", "Why it matters"],
       [["Photos or video? Volume per day?", "Sets ingest cost and whether a cloud VLM call per image is affordable"],
        ["Can images leave your network?", "Cloud VLM (more accurate) vs a locally hosted model (cheaper, private)"],

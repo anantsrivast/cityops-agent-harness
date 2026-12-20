@@ -92,9 +92,56 @@ def evidence(image_dir: Path):
     fig.savefig(ASSETS / "evidence.png", bbox_inches="tight", facecolor="white")
 
 
+def worked_example(image_dir: Path):
+    """Measure the section-3 example with the exact code from snippets/regions.py."""
+    import json
+    from PIL import Image
+    photos = [("Car_on_Fire.jpg", "Photo A: white pickups + car on fire"),
+              ("obersendling_10.jpg", "Photo B: burnt-out truck, no fire")]
+    phrases = ["a white truck", "fire", "a blue dump truck"]
+    cached = ASSETS / "worked_example.json"
+    if "--worked-redraw" in sys.argv and cached.exists():
+        result = json.loads(cached.read_text())
+        imgs = [Image.open(image_dir / p["file"]).convert("RGB") for p in result["photos"]]
+        return _draw_worked(result, imgs)
+    ns = {}
+    exec((Path(__file__).parent / "snippets" / "regions.py").read_text(), ns)
+    P = ns["embed_phrases"](phrases)
+    result, imgs = {"phrases": phrases, "photos": []}, []
+    for name, label in photos:
+        img = Image.open(image_dir / name).convert("RGB")
+        boxes = ns["propose_regions"](img)
+        prob = ns["phrase_probability"](ns["embed_regions"](img, boxes) @ P.T).detach()
+        best = prob.argmax(dim=0)
+        result["photos"].append({
+            "file": name, "label": label, "n_regions": len(boxes),
+            "best": {ph: {"p": round(float(prob[best[j], j]), 3), "box": boxes[int(best[j])],
+                          "region_id": int(best[j])} for j, ph in enumerate(phrases)}})
+        imgs.append(img)
+    (ASSETS / "worked_example.json").write_text(json.dumps(result, indent=1))
+    _draw_worked(result, imgs)
+
+
+def _draw_worked(result, imgs):
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.75), dpi=200)
+    colors = {"a white truck": "#2563eb", "fire": "#dc2626"}
+    for ax, img, ph in zip(axes, imgs, result["photos"]):
+        ax.imshow(img); ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title(ph["label"], fontsize=8.5, color=INK, pad=4)
+        for phrase, c in colors.items():
+            b, pr = ph["best"][phrase]["box"], ph["best"][phrase]["p"]
+            ax.add_patch(plt.Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fill=False, ec=c, lw=1.8))
+            ax.text(b[0], b[1] - 6, f"“{phrase.replace('a ', '')}” {pr:.3f}", fontsize=6.5,
+                    color="white", va="bottom", bbox=dict(fc=c, ec="none", pad=1.2))
+    fig.tight_layout(w_pad=1.0)
+    fig.savefig(ASSETS / "worked_example.png", bbox_inches="tight", facecolor="white")
+
+
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     architecture()
     if len(sys.argv) > 1:
         evidence(Path(sys.argv[1]))
+    if "--worked" in sys.argv or "--worked-redraw" in sys.argv:
+        worked_example(Path(sys.argv[1]))   # slow: runs the region models (~5 min on CPU)
     print("figures written to", ASSETS)

@@ -1,0 +1,83 @@
+{
+ "phrases": [
+  "a white truck",
+  "fire",
+  "a blue dump truck"
+ ],
+ "photos": [
+  {
+   "file": "Car_on_Fire.jpg",
+   "label": "Photo A: white pickups + car on fire",
+   "n_regions": 35,
+   "best": {
+    "a white truck": {
+     "p": 0.025,
+     "box": [
+      0,
+      339,
+      117,
+      637
+     ],
+     "region_id": 9
+    },
+    "fire": {
+     "p": 0.111,
+     "box": [
+      449,
+      505,
+      544,
+      556
+     ],
+     "region_id": 33
+    },
+    "a blue dump truck": {
+     "p": 0.0,
+     "box": [
+      307,
+      460,
+      339,
+      544
+     ],
+     "region_id": 23
+    }
+   }
+  },
+  {
+   "file": "obersendling_10.jpg",
+   "label": "Photo B: burnt-out truck, no fire",
+   "n_regions": 35,
+   "best": {
+    "a white truck": {
+     "p": 0.011,
+     "box": [
+      196,
+      344,
+      276,
+      437
+     ],
+     "region_id": 9
+    },
+    "fire": {
+     "p": 0.009,
+     "box": [
+      804,
+      469,
+      960,
+      524
+     ],
+     "region_id": 8
+    },
+    "a blue dump truck": {
+     "p": 0.285,
+     "box": [
+      0,
+      0,
+      480,
+      360
+     ],
+     "region_id": 1
+    }
+   }
+  }
+ ]
+}
