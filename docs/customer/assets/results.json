@@ -1,0 +1,64 @@
+{
+ "headline": {
+  "rank": "ranked 1st",
+  "note": "Also 1st for 8 other questions it was never tuned on (§4)"
+ },
+ "intro": "Region index only (step 2; no scene graph, no VLM verification), 10 public photos, nine questions written before the run. The same code, schema and settings served every question. Scores are SigLIP2 probabilities for the weakest phrase in the question.",
+ "rows": [
+  {
+   "q": "white truck and fire",
+   "expected": "white pickups + car fire",
+   "returned": "1. white pickups + car fire (0.025)  2. yellow mining truck on fire (0.012)",
+   "verdict": "✓"
+  },
+  {
+   "q": "blue dump truck",
+   "expected": "either burnt dump truck (a blue one in each)",
+   "returned": "1. burnt dump truck, blue truck behind (0.55)  2. burnt blue dump truck (0.29)",
+   "verdict": "✓"
+  },
+  {
+   "q": "person standing next to a pickup",
+   "expected": "white pickups + car fire",
+   "returned": "1. white pickups + car fire (0.019)  2. firefighter at container fire (0.002)",
+   "verdict": "✓"
+  },
+  {
+   "q": "cable reels",
+   "expected": "two cable-reel photos",
+   "returned": "1. cable reels by road (0.35)  2. burnt cable reels (0.14)",
+   "verdict": "✓"
+  },
+  {
+   "q": "burnt-out vehicle",
+   "expected": "two burnt-out trucks",
+   "returned": "1. burnt blue dump truck (0.90)  2. burnt dump truck (0.86)",
+   "verdict": "✓"
+  },
+  {
+   "q": "firefighter spraying water",
+   "expected": "firefighter at container fire",
+   "returned": "1. firefighter at container fire (0.95)  2. white pickups + car fire (0.04)",
+   "verdict": "✓"
+  },
+  {
+   "q": "highway with distant smoke",
+   "expected": "highway, distant smoke",
+   "returned": "1. highway, distant smoke (0.037)  2. white pickups + car fire (0.002)",
+   "verdict": "✓"
+  },
+  {
+   "q": "yellow mining truck on fire",
+   "expected": "yellow mining truck on fire",
+   "returned": "1. yellow mining truck on fire (0.026)  2. burnt dump truck (0.018)",
+   "verdict": "✓"
+  },
+  {
+   "q": "military truck",
+   "expected": "military truck on fire",
+   "returned": "1. military truck on fire (0.32)  2. yellow mining truck on fire (0.045)",
+   "verdict": "✓"
+  }
+ ],
+ "takeaway": "The expected image ranked first for 9 of 9 questions. Scores are not comparable across questions: with several phrases, the weakest one sets the score (0.025 for “white truck and fire” vs 0.95 for “firefighter spraying water”). So the region threshold is set low, for recall, and precision comes from the VLM verification in step 5. Ten images show the mechanism works; your own evaluation set (step 7) decides whether it is good enough."
+}

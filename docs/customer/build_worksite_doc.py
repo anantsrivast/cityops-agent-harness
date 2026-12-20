@@ -1,0 +1,267 @@
+"""Build the customer design note as a Word document.
+
+    python docs/customer/make_figures.py /path/to/test/images   # once, for the figures
+    python docs/customer/build_worksite_doc.py
+
+Code blocks are read from docs/customer/snippets/, so the document always shows
+the code that was run.
+"""
+
+from pathlib import Path
+
+from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
+
+HERE = Path(__file__).parent
+SNIP, ASSETS = HERE / "snippets", HERE / "assets"
+OUT = HERE / "Worksite-Visual-QA-Design.docx"
+INK, ACCENT, MUTED = RGBColor(0x1F, 0x29, 0x37), RGBColor(0x1D, 0x4E, 0xD8), RGBColor(0x6B, 0x72, 0x80)
+
+doc = Document()
+sec = doc.sections[0]
+sec.page_height, sec.page_width = Cm(29.7), Cm(21.0)          # A4
+sec.left_margin = sec.right_margin = Cm(2.0)
+sec.top_margin = sec.bottom_margin = Cm(1.8)
+
+base = doc.styles["Normal"]
+base.font.name, base.font.size, base.font.color.rgb = "Calibri", Pt(10), INK
+base.paragraph_format.space_after = Pt(5)
+base.paragraph_format.line_spacing = 1.12
+for name, size in (("Heading 1", 15), ("Heading 2", 11.5)):
+    st = doc.styles[name]
+    st.font.name, st.font.size, st.font.color.rgb, st.font.bold = "Calibri", Pt(size), ACCENT, True
+    st.paragraph_format.space_before = Pt(12 if name == "Heading 1" else 9)
+    st.paragraph_format.space_after = Pt(4)
+    st.paragraph_format.keep_with_next = True
+
+
+def shade(el, fill):
+    pr = el.get_or_add_pPr() if hasattr(el, "get_or_add_pPr") else el.get_or_add_tcPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear"); shd.set(qn("w:color"), "auto"); shd.set(qn("w:fill"), fill)
+    pr.append(shd)
+
+
+def para(text="", bold_lead=None, style=None, italic=False, size=None, color=None, after=None):
+    p = doc.add_paragraph(style=style)
+    if bold_lead:
+        r = p.add_run(bold_lead); r.bold = True
+    _rich(p, text, italic=italic, size=size, color=color)
+    if after is not None:
+        p.paragraph_format.space_after = Pt(after)
+    return p
+
+
+def _rich(p, text, italic=False, size=None, color=None):
+    """`code` spans in backticks render in monospace."""
+    for i, chunk in enumerate(text.split("`")):
+        if not chunk:
+            continue
+        r = p.add_run(chunk)
+        r.italic = italic
+        if i % 2:
+            r.font.name = "Consolas"; r.font.size = Pt(9.5)
+        elif size:
+            r.font.size = Pt(size)
+        if color:
+            r.font.color.rgb = color
+
+
+def bullets(items):
+    for lead, text in items:
+        p = para(text, bold_lead=lead, style="List Bullet", after=3)
+        p.paragraph_format.left_indent = Cm(0.6)
+
+
+def code(filename, start=None, end=None):
+    lines = (SNIP / filename).read_text().rstrip("\n").splitlines()[start:end]
+    doc.paragraphs[-1].paragraph_format.keep_with_next = True   # intro stays with its code
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before, p.paragraph_format.space_after = Pt(2), Pt(8)
+    p.paragraph_format.line_spacing = 1.0
+    p.paragraph_format.left_indent = Cm(0.15)
+    p.paragraph_format.keep_together = len(lines) <= 30   # short blocks stay whole
+    shade(p._p, "F3F4F6")
+    for i, line in enumerate(lines):
+        r = p.add_run(line)
+        r.font.name, r.font.size = "Consolas", Pt(7.0)
+        r._element.rPr.rFonts.set(qn("w:eastAsia"), "Consolas")
+        if i < len(lines) - 1:
+            r.add_break()
+
+
+def table(header, rows, widths, highlight_last=False):
+    t = doc.add_table(rows=1, cols=len(header))
+    t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.autofit = False
+    for col, w in zip(t.columns, widths):
+        col.width = Cm(w)
+    for row_cells, values, is_head in [(t.rows[0].cells, header, True)] + \
+            [(t.add_row().cells, r, False) for r in rows]:
+        for cell, val, w in zip(row_cells, values, widths):
+            cell.width = Cm(w)
+            cell.paragraphs[0].paragraph_format.space_after = Pt(1)
+            _rich(cell.paragraphs[0], val, size=9)
+            if is_head:
+                shade(cell._tc, "1D4ED8")
+                for r in cell.paragraphs[0].runs:
+                    r.bold = True; r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+    hdr = OxmlElement("w:tblHeader"); t.rows[0]._tr.get_or_add_trPr().append(hdr)  # repeat header
+    for row in t.rows:                                   # never split a row across pages
+        trPr = row._tr.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); trPr.append(cs)
+    if highlight_last:
+        for cell in t.rows[-1].cells:
+            shade(cell._tc, "DCF5E3")
+            for r in cell.paragraphs[0].runs:
+                r.bold = True
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+
+
+def figure(path, caption, width_cm=17.0):
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.keep_with_next = True; p.paragraph_format.space_after = Pt(2)
+    p.add_run().add_picture(str(path), width=Cm(width_cm))
+    para(caption, italic=True, size=9, color=MUTED, after=8).alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+
+# --------------------------------------------------------------------------- #
+import json
+RESULTS = json.loads((HERE / "assets" / "results.json").read_text())
+
+title = doc.add_paragraph()
+r = title.add_run("Answering Any Question About Worksite Images")
+r.bold, r.font.size, r.font.color.rgb = True, Pt(22), INK
+title.paragraph_format.space_after = Pt(0)
+para("Design note: why embedding search alone fails, and a generic architecture that works",
+     size=12, color=MUTED, after=10)
+
+para("Users want to ask about anything visible in site photos and camera frames: objects, "
+     "their attributes (colour, state, condition) and how they relate to each other. Nobody "
+     "can list those questions in advance. This note explains why embedding search alone "
+     "gives wrong answers, describes a design with no built-in vocabulary, and lists the "
+     "build steps with code.")
+
+# 1 -------------------------------------------------------------------------- #
+doc.add_heading("1. The problem with embedding-only search", level=1)
+para("The obvious design: embed every image with an image-text model such as CLIP, embed the "
+     "question, and return the nearest image. We tested it on public worksite photos with "
+     "the question “white truck and fire”. Only one image matches.")
+figure(ASSETS / "evidence.png",
+       "Figure 1. Whole-image CLIP ranked a burnt-out truck above the matching image. "
+       "All scores fell between 0.22 and 0.255.", width_cm=14.5)
+table(["Approach", "Matching image", "What went wrong"],
+      [["CLIP ViT-B/32, whole image", "ranked 3rd of 8", "Two images without fire ranked 1st and 2nd"],
+       ["CLIP ViT-L/14, larger model ¹", "ranked 4th of 8", "A yellow truck scored P(white truck) = 0.90"],
+       ["SigLIP2, stronger model ¹", "ranked 3rd of 8", "“White” still not attached to the truck"],
+       ["This design: region index (§3)", RESULTS["headline"]["rank"], RESULTS["headline"]["note"]]],
+      [5.6, 3.4, 8.0], highlight_last=True)
+para("¹ With prompt engineering and image tiling applied.", size=8.5, color=MUTED, after=6)
+para("The cause is structural: **one vector per image**. A bigger model doesn't change that:".replace("**", ""), after=3)
+bullets([
+    ("Attributes and relations float free. ", "The vector records that “white” and “truck” "
+     "are present, not that the truck is white, or what is next to what."),
+    ("Small things get diluted. ", "An object covering 3% of the frame barely moves the "
+     "whole-image vector, and the model's centre crop can cut it out entirely."),
+    ("Scores only rank. ", "Cosine stays around 0.2–0.35 even for good matches, so no "
+     "threshold means “yes”. Every query returns its nearest images, matching or not."),
+])
+
+# 2 -------------------------------------------------------------------------- #
+doc.add_heading("2. The approach: index objects, not images", level=1)
+para("Store one record per region and per object, so every attribute stays attached to its "
+     "object. A question becomes a set of phrases, and an image matches only when **every** "
+     "phrase matches something in it. Nothing in the code, schema or prompts names a "
+     "particular object.".replace("**", ""), bold_lead="Principle: ")
+figure(ASSETS / "architecture.png", "Figure 2. Architecture.", width_cm=16.5)
+bullets([
+    ("Region index (no labels). ", "A class-agnostic proposer boxes everything that looks "
+     "like an object. Each crop is embedded, so any phrase can later be matched against "
+     "any region, including things no one thought to label."),
+    ("Scene graph (open vocabulary). ", "A vision-language model (VLM) lists the objects it "
+     "sees as free-form phrases with attributes and relations. Phrases are embedded, so "
+     "“lorry” finds “truck”."),
+    ("Compose, then verify. ", "An LLM splits the question into one phrase per object. SQL "
+     "keeps images where every phrase matches a region or object, ranks them by the weakest "
+     "match, and a VLM checks the top results against the exact question."),
+])
+table(["Question", "Plan the LLM produces"],
+      [["“white truck and fire”", "must: [white truck, fire]"],
+       ["“blue dump truck parked near cable reels”", "must: [blue dump truck, cable reels]"],
+       ["“scaffolding at site 12, no safety netting”", "must: [scaffolding] · must_not: [safety netting] · metadata: {site: 12}"],
+       ["“how many images showed a crane this month?”", "must: [crane] · since_days: 30 · op: count"]],
+      [7.0, 10.0])
+
+# 3 -------------------------------------------------------------------------- #
+doc.add_heading("3. Implementation steps", level=1)
+para("Code targets Oracle Database 23ai (`VECTOR` type, in-database ONNX text embeddings) and "
+     "open Hugging Face models. The VLM is any vendor's model through LiteLLM. Step 2 was "
+     "run on the test images (§4); the SQL and VLM calls are a reference implementation.",
+     size=9.5, color=MUTED)
+
+doc.add_heading("Step 1: Schema (domain-neutral)", level=2)
+code("schema.sql")
+
+doc.add_heading("Step 2: Region proposals and crop embeddings", level=2)
+para("OWLv2's objectness head scores “is this an object?” without any label list. Add the "
+     "whole frame and four tiles so scene-level phrases (“highway”, “smoke in the distance”) "
+     "have somewhere to match. SigLIP2 returns a sigmoid probability, so one global, low "
+     "threshold serves every phrase (see §4 for why it must be low).")
+code("regions.py")
+
+doc.add_heading("Step 3: Open-vocabulary scene graph", level=2)
+para("The prompt asks for objects, attributes and relations without naming any. Switching "
+     "vendor (cloud or local) is a one-line change to `VLM_MODEL`.")
+code("describe.py")
+
+doc.add_heading("Step 4: Store", level=2)
+code("store.py")
+
+doc.add_heading("Step 5: Plan, search, verify", level=2)
+para("One SQL template serves every question: one best-region and one best-object score per "
+     "phrase, a filter that requires every `must` phrase, and a ranking by the weakest one. At "
+     "large scale, first pre-select candidates per phrase with the vector indexes.")
+code("query.py")
+
+doc.add_heading("Step 6: Standing queries and learning", level=2)
+bullets([
+    ("Standing queries. ", "Any saved question can run against each new image as it "
+     "arrives, so alerts are configured by users, not coded."),
+    ("Re-index, don't redesign. ", "A better region proposer, embedding model or VLM means "
+     "re-processing images (`pipeline_version`), never a schema change."),
+])
+
+doc.add_heading("Step 7: Evaluate and set the two thresholds", level=2)
+para("Label about 200 of your own images and write about 50 question/answer sets that cover "
+     "the questions users really ask. Measure recall@k before verification and precision after "
+     "it. Set `REGION_P` and `OBJECT_COS` once, globally, as low as recall needs. Never per "
+     "object type: that would bring the fixed vocabulary back.")
+
+# 4 -------------------------------------------------------------------------- #
+doc.add_heading("4. Results on the test images", level=1)
+para(RESULTS["intro"], after=4)
+table(["Question", "Expected", "Returned (region index only)", ""],
+      [[r["q"], r["expected"], r["returned"], r["verdict"]] for r in RESULTS["rows"]],
+      [4.6, 3.8, 6.8, 1.8])
+para(RESULTS["takeaway"], after=6)
+
+# 5 -------------------------------------------------------------------------- #
+doc.add_heading("5. Decisions to make", level=1)
+table(["Decision", "Why it matters"],
+      [["Photos or video? Volume per day?", "Sets ingest cost and whether a cloud VLM call per image is affordable"],
+       ["Can images leave your network?", "Cloud VLM (more accurate) vs a locally hosted model (cheaper, private)"],
+       ["Which questions matter most?", "They become the evaluation set that fixes the thresholds"],
+       ["Answer latency target?", "Verification adds VLM calls per question; skip it for counts"]],
+      [6.0, 11.0])
+
+para("Image credits (Wikimedia Commons): “Car on Fire” (CC BY-SA 2.5); “Brandstiftung "
+     "Baumaschinen u Material Obersendling 2022 (München)” 01, 10, 12, 19 (CC BY-SA 4.0); "
+     "“Burning truck” (public domain); “Burning truck bishkek protests”, “Burning automobile 02” "
+     "(CC BY-SA 3.0); “Vehicle in Flames” (CC BY 2.0); “Veoki põleng Tartu maanteel” (CC BY-SA 4.0).",
+     size=8, color=MUTED)
+
+doc.save(OUT)
+print("wrote", OUT)

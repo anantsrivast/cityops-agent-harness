@@ -33,6 +33,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "nbformat>=5"]
+# tools/image_probe.py - CLIP / SigLIP2 / OWLv2 image-query experiments.
+# siglip2 needs transformers>=4.49.
+vision = ["torch>=2.2", "transformers>=4.49", "pillow>=10", "scipy", "sentencepiece", "protobuf"]
 
 [build-system]
 requires = ["setuptools>=68"]
