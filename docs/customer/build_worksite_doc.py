@@ -261,6 +261,17 @@ para("The surviving photo and the exact question go to the VLM, which replies "
      "The answer is photo A, shown with the boxes from Figure 3. If nothing had survived, the "
      "answer would be “no match”, not the nearest photo.")
 
+para("Who does what:", after=3)
+table(["When", "Who", "Looks at", "Does"],
+      [["Ingest", "VLM", "The photo", "Writes objects, attributes and relations"],
+       ["Query: plan", "LLM, text only", "The question", "Phrases and relations"],
+       ["Query: search", "SQL, no model", "Stored vectors and relations", "Filters and ranks photos"],
+       ["Query: verify", "VLM", "The photo again + the exact question", "Yes/no with evidence"]],
+      [3.0, 3.0, 5.0, 6.0])
+para("Stored relations are used by the search, not by the verifier. Verification deliberately "
+     "ignores the stored scene graph and looks at the pixels again, so a mistake made at ingest "
+     "cannot confirm itself.", after=6)
+
 doc.add_heading("Same code, different question", level=2)
 bd_a, bd_b = pa["a blue dump truck"], pb["a blue dump truck"]
 para(f"Ask “blue dump truck” of the same two photos and nothing changes but the phrase: photo B "
@@ -328,7 +339,7 @@ doc.add_heading("5. Results on the test images", level=1)
 para(RESULTS["intro"], after=4)
 table(["Question", "Expected", "Returned (region index only)", ""],
       [[r["q"], r["expected"], r["returned"], r["verdict"]] for r in RESULTS["rows"]],
-      [4.6, 3.8, 6.8, 1.8])
+      [3.9, 3.3, 9.0, 0.8])
 para(RESULTS["takeaway"], after=6)
 
 # 6 -------------------------------------------------------------------------- #
