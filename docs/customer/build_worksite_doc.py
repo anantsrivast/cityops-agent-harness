@@ -128,6 +128,18 @@ def figure(path, caption, width_cm=17.0):
     para(caption, italic=True, size=9, color=MUTED, after=8).alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 
+def hyperlink(p, text, url):
+    """External link run (works for a relative file path shared alongside this document)."""
+    from docx.opc.constants import RELATIONSHIP_TYPE as RT
+    r_id = p.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    link = OxmlElement("w:hyperlink"); link.set(qn("r:id"), r_id)
+    run = OxmlElement("w:r"); rpr = OxmlElement("w:rPr")
+    color = OxmlElement("w:color"); color.set(qn("w:val"), "1D4ED8"); rpr.append(color)
+    u = OxmlElement("w:u"); u.set(qn("w:val"), "single"); rpr.append(u)
+    run.append(rpr); t = OxmlElement("w:t"); t.text = text; run.append(t)
+    link.append(run); p._p.append(link)
+
+
 # --------------------------------------------------------------------------- #
 import json
 RESULTS = json.loads((HERE / "assets" / "results.json").read_text())
@@ -214,6 +226,8 @@ sa, sb = min(pa["a white truck"], pa["fire"]), min(pb["a white truck"], pb["fire
 CUT = 0.01
 
 doc.add_heading("3. Worked example: “white truck and fire”", level=1)
+_p = para("Step by step, with every table row and the exact SQL: ", after=6)
+hyperlink(_p, "Worked-Example-Walkthrough.docx", "Worked-Example-Walkthrough.docx")
 para("Take the two photos from Figure 1 and follow the question through the system. Every "
      "number in this section was measured with the code in §4, except where it is marked "
      "illustrative.")
