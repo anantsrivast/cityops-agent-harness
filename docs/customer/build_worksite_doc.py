@@ -219,10 +219,16 @@ para("Take the two photos from Figure 1 and follow the question through the syst
      "illustrative.")
 
 doc.add_heading("Ingest: done once, before anyone asks", level=2)
+n_prop = A["n_regions"] - 5
+fire_rank = A["best"]["fire"]["region_id"] - 4          # ids 0-4 are the frame and tiles
 para(f"Each photo is cut into {A['n_regions']} regions: the whole frame, four tiles, and the "
-     "boxes the proposer considers object-like. It knows no words such as “truck” or “fire”. "
-     "Every crop gets its own vector. The flames in photo A are now a picture of flames, no "
-     "longer a few percent of a road scene.")
+     f"{n_prop} boxes the proposer rates most object-like (§4, step 2). It knows no words such as "
+     "“truck” or “fire”. Every crop gets its own vector. The flames in photo A are now a picture "
+     "of flames, no longer a few percent of a road scene.")
+para(f"One caution: the flames were proposal {fire_rank} of the {n_prop} kept. With a cap of 20 "
+     "they would never have been indexed. A fixed count is the design's most fragile setting; "
+     "prefer keeping every box above an objectness threshold, capped (say at 100), with the cap "
+     "chosen on your own evaluation photos.", size=9.5, color=MUTED)
 figure(ASSETS / "worked_example.png",
        "Figure 3. Of all the regions in each photo, the ones that best match each phrase, "
        "with their probabilities.", width_cm=14.5)
@@ -273,10 +279,18 @@ doc.add_heading("Step 1: Schema (domain-neutral)", level=2)
 code("schema.sql")
 
 doc.add_heading("Step 2: Region proposals and crop embeddings", level=2)
-para("OWLv2's objectness head scores “is this an object?” without any label list. Add the "
-     "whole frame and four tiles so scene-level phrases (“highway”, “smoke in the distance”) "
-     "have somewhere to match. SigLIP2 returns a sigmoid probability, so one global, low "
-     "threshold serves every phrase (see §5 for why it must be low).")
+para("How a photo becomes regions, with no label list:", after=3)
+bullets([
+    ("3,600 candidates. ", "OWLv2 resizes the padded photo to 960×960 and splits it into a 60×60 "
+     "grid of 16-pixel patches. Each patch predicts one box and an objectness score: “does this "
+     "box hold an object?” (trained without categories; the text prompt is a required dummy)."),
+    ("Keep the best 30. ", "Sort by objectness; skip boxes under 0.2% of the frame and boxes "
+     "overlapping an already-kept box by more than 50% (non-maximum suppression); stop at 30."),
+    ("Add 5 fixed regions. ", "The whole frame, for scene-level phrases (“highway”, “smoke in the "
+     "distance”), and four quarter tiles, for mid-size areas the proposer splits up."),
+])
+para("Each region is cropped and embedded with SigLIP2, which returns a sigmoid probability, so "
+     "one global, low threshold serves every phrase (see §5 for why it must be low).")
 code("regions.py")
 
 doc.add_heading("Step 3: Open-vocabulary scene graph", level=2)
@@ -326,11 +340,12 @@ table(["Decision", "Why it matters"],
        ["Answer latency target?", "Verification adds VLM calls per question; skip it for counts"]],
       [6.0, 11.0])
 
+_spacer = doc.paragraphs[-1]._p; _spacer.getparent().remove(_spacer)   # no gap before credits
 para("Image credits (Wikimedia Commons): “Car on Fire” (CC BY-SA 2.5); “Brandstiftung "
      "Baumaschinen u Material Obersendling 2022 (München)” 01, 10, 12, 19 (CC BY-SA 4.0); "
      "“Burning truck” (public domain); “Burning truck bishkek protests”, “Burning automobile 02” "
      "(CC BY-SA 3.0); “Vehicle in Flames” (CC BY 2.0); “Veoki põleng Tartu maanteel” (CC BY-SA 4.0).",
-     size=8, color=MUTED)
+     size=7, color=MUTED)
 
 doc.save(OUT)
 print("wrote", OUT)
