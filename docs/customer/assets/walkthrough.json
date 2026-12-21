@@ -1,0 +1,2155 @@
+{
+ "photos": [
+  {
+   "file": "Car_on_Fire.jpg",
+   "width": 960,
+   "height": 637,
+   "funnel": {
+    "candidates": 3600,
+    "examined": 56,
+    "skipped_small": 20,
+    "skipped_overlap": 6,
+    "kept": 30,
+    "objectness_of_last_kept": 0.0759
+   },
+   "regions": [
+    {
+     "region_id": 0,
+     "bbox": [
+      0,
+      0,
+      960,
+      637
+     ],
+     "kind": "whole frame",
+     "area_frac": 1.0,
+     "embedding_head": [
+      0.0009,
+      -0.0209,
+      -0.0115,
+      0.0183
+     ],
+     "cos": {
+      "a white truck": 0.0421,
+      "fire": 0.0963
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0047
+     }
+    },
+    {
+     "region_id": 1,
+     "bbox": [
+      0,
+      0,
+      480,
+      318
+     ],
+     "kind": "tile",
+     "area_frac": 0.2496,
+     "embedding_head": [
+      0.0093,
+      -0.0111,
+      -0.0296,
+      0.0015
+     ],
+     "cos": {
+      "a white truck": 0.0582,
+      "fire": 0.1121
+     },
+     "p": {
+      "a white truck": 0.0001,
+      "fire": 0.0262
+     }
+    },
+    {
+     "region_id": 2,
+     "bbox": [
+      0,
+      318,
+      480,
+      637
+     ],
+     "kind": "tile",
+     "area_frac": 0.2504,
+     "embedding_head": [
+      0.0049,
+      -0.0035,
+      -0.012,
+      -0.0047
+     ],
+     "cos": {
+      "a white truck": 0.0512,
+      "fire": 0.0998
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0069
+     }
+    },
+    {
+     "region_id": 3,
+     "bbox": [
+      480,
+      0,
+      960,
+      318
+     ],
+     "kind": "tile",
+     "area_frac": 0.2496,
+     "embedding_head": [
+      0.006,
+      -0.0146,
+      -0.02,
+      0.0037
+     ],
+     "cos": {
+      "a white truck": 0.0585,
+      "fire": 0.1012
+     },
+     "p": {
+      "a white truck": 0.0001,
+      "fire": 0.0081
+     }
+    },
+    {
+     "region_id": 4,
+     "bbox": [
+      480,
+      318,
+      960,
+      637
+     ],
+     "kind": "tile",
+     "area_frac": 0.2504,
+     "embedding_head": [
+      0.0018,
+      -0.0131,
+      -0.024,
+      0.0179
+     ],
+     "cos": {
+      "a white truck": 0.0352,
+      "fire": 0.1038
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0107
+     }
+    },
+    {
+     "region_id": 5,
+     "bbox": [
+      59,
+      458,
+      88,
+      516
+     ],
+     "kind": "proposal 1",
+     "area_frac": 0.0028,
+     "embedding_head": [
+      0.013,
+      -0.0201,
+      0.0059,
+      -0.0095
+     ],
+     "cos": {
+      "a white truck": 0.0356,
+      "fire": 0.0337
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 6,
+     "bbox": [
+      63,
+      345,
+      333,
+      621
+     ],
+     "kind": "proposal 2",
+     "area_frac": 0.1219,
+     "embedding_head": [
+      0.011,
+      0.0177,
+      -0.0154,
+      -0.0207
+     ],
+     "cos": {
+      "a white truck": 0.0732,
+      "fire": 0.0873
+     },
+     "p": {
+      "a white truck": 0.0004,
+      "fire": 0.0018
+     }
+    },
+    {
+     "region_id": 7,
+     "bbox": [
+      445,
+      482,
+      563,
+      565
+     ],
+     "kind": "proposal 3",
+     "area_frac": 0.016,
+     "embedding_head": [
+      0.0028,
+      -0.039,
+      -0.0369,
+      -0.0098
+     ],
+     "cos": {
+      "a white truck": 0.0253,
+      "fire": 0.1091
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0189
+     }
+    },
+    {
+     "region_id": 8,
+     "bbox": [
+      111,
+      442,
+      218,
+      636
+     ],
+     "kind": "proposal 4",
+     "area_frac": 0.0339,
+     "embedding_head": [
+      0.0167,
+      0.002,
+      0.0036,
+      -0.0134
+     ],
+     "cos": {
+      "a white truck": 0.0752,
+      "fire": 0.0439
+     },
+     "p": {
+      "a white truck": 0.0005,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 9,
+     "bbox": [
+      0,
+      339,
+      117,
+      637
+     ],
+     "kind": "proposal 5",
+     "area_frac": 0.057,
+     "embedding_head": [
+      0.0189,
+      0.0008,
+      -0.0123,
+      -0.0107
+     ],
+     "cos": {
+      "a white truck": 0.1115,
+      "fire": 0.0436
+     },
+     "p": {
+      "a white truck": 0.0247,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 10,
+     "bbox": [
+      207,
+      5,
+      604,
+      552
+     ],
+     "kind": "proposal 6",
+     "area_frac": 0.3551,
+     "embedding_head": [
+      0.0012,
+      -0.0097,
+      -0.0252,
+      0.0198
+     ],
+     "cos": {
+      "a white truck": 0.0427,
+      "fire": 0.1051
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0124
+     }
+    },
+    {
+     "region_id": 11,
+     "bbox": [
+      291,
+      425,
+      363,
+      551
+     ],
+     "kind": "proposal 7",
+     "area_frac": 0.0148,
+     "embedding_head": [
+      0.0193,
+      -0.0082,
+      -0.0387,
+      -0.0017
+     ],
+     "cos": {
+      "a white truck": 0.0537,
+      "fire": 0.0816
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0009
+     }
+    },
+    {
+     "region_id": 12,
+     "bbox": [
+      300,
+      424,
+      363,
+      464
+     ],
+     "kind": "proposal 8",
+     "area_frac": 0.0041,
+     "embedding_head": [
+      0.0067,
+      0.0015,
+      -0.0152,
+      -0.0113
+     ],
+     "cos": {
+      "a white truck": 0.0644,
+      "fire": 0.0831
+     },
+     "p": {
+      "a white truck": 0.0001,
+      "fire": 0.0011
+     }
+    },
+    {
+     "region_id": 13,
+     "bbox": [
+      86,
+      376,
+      169,
+      637
+     ],
+     "kind": "proposal 9",
+     "area_frac": 0.0354,
+     "embedding_head": [
+      0.023,
+      -0.0132,
+      0.002,
+      -0.0243
+     ],
+     "cos": {
+      "a white truck": 0.0485,
+      "fire": 0.036
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 14,
+     "bbox": [
+      371,
+      454,
+      433,
+      555
+     ],
+     "kind": "proposal 10",
+     "area_frac": 0.0102,
+     "embedding_head": [
+      -0.0054,
+      -0.0057,
+      -0.0049,
+      0.0029
+     ],
+     "cos": {
+      "a white truck": 0.0579,
+      "fire": 0.1107
+     },
+     "p": {
+      "a white truck": 0.0001,
+      "fire": 0.0226
+     }
+    },
+    {
+     "region_id": 15,
+     "bbox": [
+      0,
+      2,
+      945,
+      637
+     ],
+     "kind": "proposal 11",
+     "area_frac": 0.9813,
+     "embedding_head": [
+      0.0001,
+      -0.015,
+      -0.0109,
+      0.0153
+     ],
+     "cos": {
+      "a white truck": 0.0394,
+      "fire": 0.0971
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0051
+     }
+    },
+    {
+     "region_id": 16,
+     "bbox": [
+      320,
+      431,
+      570,
+      568
+     ],
+     "kind": "proposal 12",
+     "area_frac": 0.056,
+     "embedding_head": [
+      -0.0013,
+      -0.024,
+      -0.0341,
+      0.0065
+     ],
+     "cos": {
+      "a white truck": 0.02,
+      "fire": 0.1099
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0208
+     }
+    },
+    {
+     "region_id": 17,
+     "bbox": [
+      177,
+      449,
+      325,
+      614
+     ],
+     "kind": "proposal 13",
+     "area_frac": 0.0399,
+     "embedding_head": [
+      -0.0097,
+      -0.0014,
+      -0.0316,
+      -0.0166
+     ],
+     "cos": {
+      "a white truck": 0.0897,
+      "fire": 0.056
+     },
+     "p": {
+      "a white truck": 0.0023,
+      "fire": 0.0001
+     }
+    },
+    {
+     "region_id": 18,
+     "bbox": [
+      666,
+      505,
+      691,
+      636
+     ],
+     "kind": "proposal 14",
+     "area_frac": 0.0054,
+     "embedding_head": [
+      0.0135,
+      0.0004,
+      0.0028,
+      -0.0198
+     ],
+     "cos": {
+      "a white truck": 0.0459,
+      "fire": 0.0754
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0005
+     }
+    },
+    {
+     "region_id": 19,
+     "bbox": [
+      533,
+      467,
+      577,
+      549
+     ],
+     "kind": "proposal 15",
+     "area_frac": 0.0059,
+     "embedding_head": [
+      -0.0024,
+      -0.0035,
+      -0.0115,
+      -0.011
+     ],
+     "cos": {
+      "a white truck": 0.0422,
+      "fire": 0.1186
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.052
+     }
+    },
+    {
+     "region_id": 20,
+     "bbox": [
+      202,
+      457,
+      300,
+      502
+     ],
+     "kind": "proposal 16",
+     "area_frac": 0.0072,
+     "embedding_head": [
+      -0.0267,
+      -0.0007,
+      -0.0158,
+      0.0041
+     ],
+     "cos": {
+      "a white truck": 0.0459,
+      "fire": 0.0567
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0001
+     }
+    },
+    {
+     "region_id": 21,
+     "bbox": [
+      345,
+      496,
+      376,
+      558
+     ],
+     "kind": "proposal 17",
+     "area_frac": 0.0031,
+     "embedding_head": [
+      0.0053,
+      -0.0123,
+      0.0102,
+      -0.0035
+     ],
+     "cos": {
+      "a white truck": 0.0603,
+      "fire": 0.0677
+     },
+     "p": {
+      "a white truck": 0.0001,
+      "fire": 0.0002
+     }
+    },
+    {
+     "region_id": 22,
+     "bbox": [
+      0,
+      187,
+      23,
+      294
+     ],
+     "kind": "proposal 18",
+     "area_frac": 0.004,
+     "embedding_head": [
+      -0.0082,
+      -0.006,
+      -0.0016,
+      -0.015
+     ],
+     "cos": {
+      "a white truck": 0.039,
+      "fire": 0.0526
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 23,
+     "bbox": [
+      307,
+      460,
+      339,
+      544
+     ],
+     "kind": "proposal 19",
+     "area_frac": 0.0044,
+     "embedding_head": [
+      0.0022,
+      0.0083,
+      -0.016,
+      -0.0083
+     ],
+     "cos": {
+      "a white truck": 0.0889,
+      "fire": 0.075
+     },
+     "p": {
+      "a white truck": 0.0021,
+      "fire": 0.0005
+     }
+    },
+    {
+     "region_id": 24,
+     "bbox": [
+      382,
+      450,
+      427,
+      481
+     ],
+     "kind": "proposal 20",
+     "area_frac": 0.0023,
+     "embedding_head": [
+      0.0162,
+      -0.0189,
+      0.0,
+      -0.0072
+     ],
+     "cos": {
+      "a white truck": 0.0428,
+      "fire": 0.0785
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0007
+     }
+    },
+    {
+     "region_id": 25,
+     "bbox": [
+      325,
+      495,
+      353,
+      558
+     ],
+     "kind": "proposal 21",
+     "area_frac": 0.0029,
+     "embedding_head": [
+      0.0074,
+      0.0,
+      0.0026,
+      -0.0095
+     ],
+     "cos": {
+      "a white truck": 0.0467,
+      "fire": 0.0727
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0004
+     }
+    },
+    {
+     "region_id": 26,
+     "bbox": [
+      0,
+      549,
+      88,
+      597
+     ],
+     "kind": "proposal 22",
+     "area_frac": 0.0069,
+     "embedding_head": [
+      0.0044,
+      -0.0091,
+      -0.0084,
+      -0.0315
+     ],
+     "cos": {
+      "a white truck": 0.076,
+      "fire": 0.0585
+     },
+     "p": {
+      "a white truck": 0.0005,
+      "fire": 0.0001
+     }
+    },
+    {
+     "region_id": 27,
+     "bbox": [
+      0,
+      8,
+      333,
+      633
+     ],
+     "kind": "proposal 23",
+     "area_frac": 0.3403,
+     "embedding_head": [
+      0.0027,
+      0.0116,
+      -0.0063,
+      0.0069
+     ],
+     "cos": {
+      "a white truck": 0.0861,
+      "fire": 0.0952
+     },
+     "p": {
+      "a white truck": 0.0015,
+      "fire": 0.0042
+     }
+    },
+    {
+     "region_id": 28,
+     "bbox": [
+      66,
+      349,
+      305,
+      502
+     ],
+     "kind": "proposal 24",
+     "area_frac": 0.0598,
+     "embedding_head": [
+      0.0196,
+      0.017,
+      -0.012,
+      -0.0237
+     ],
+     "cos": {
+      "a white truck": 0.0918,
+      "fire": 0.0831
+     },
+     "p": {
+      "a white truck": 0.0029,
+      "fire": 0.0011
+     }
+    },
+    {
+     "region_id": 29,
+     "bbox": [
+      91,
+      538,
+      122,
+      637
+     ],
+     "kind": "proposal 25",
+     "area_frac": 0.005,
+     "embedding_head": [
+      0.001,
+      -0.0058,
+      -0.0062,
+      -0.0142
+     ],
+     "cos": {
+      "a white truck": 0.017,
+      "fire": 0.0317
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 30,
+     "bbox": [
+      114,
+      511,
+      169,
+      586
+     ],
+     "kind": "proposal 26",
+     "area_frac": 0.0067,
+     "embedding_head": [
+      0.0133,
+      -0.0062,
+      0.0141,
+      -0.0071
+     ],
+     "cos": {
+      "a white truck": 0.0351,
+      "fire": 0.0398
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 31,
+     "bbox": [
+      93,
+      410,
+      169,
+      515
+     ],
+     "kind": "proposal 27",
+     "area_frac": 0.013,
+     "embedding_head": [
+      0.0137,
+      -0.0092,
+      0.0086,
+      -0.0087
+     ],
+     "cos": {
+      "a white truck": 0.0711,
+      "fire": 0.0351
+     },
+     "p": {
+      "a white truck": 0.0003,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 32,
+     "bbox": [
+      324,
+      554,
+      533,
+      571
+     ],
+     "kind": "proposal 28",
+     "area_frac": 0.0058,
+     "embedding_head": [
+      0.0142,
+      -0.0116,
+      -0.0088,
+      -0.0235
+     ],
+     "cos": {
+      "a white truck": 0.0625,
+      "fire": 0.099
+     },
+     "p": {
+      "a white truck": 0.0001,
+      "fire": 0.0064
+     }
+    },
+    {
+     "region_id": 33,
+     "bbox": [
+      449,
+      505,
+      544,
+      556
+     ],
+     "kind": "proposal 29",
+     "area_frac": 0.0079,
+     "embedding_head": [
+      -0.0109,
+      -0.0172,
+      -0.021,
+      -0.0136
+     ],
+     "cos": {
+      "a white truck": 0.0512,
+      "fire": 0.126
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.1105
+     }
+    },
+    {
+     "region_id": 34,
+     "bbox": [
+      9,
+      440,
+      217,
+      632
+     ],
+     "kind": "proposal 30",
+     "area_frac": 0.0653,
+     "embedding_head": [
+      0.0176,
+      -0.0014,
+      0.0015,
+      -0.0116
+     ],
+     "cos": {
+      "a white truck": 0.0788,
+      "fire": 0.0416
+     },
+     "p": {
+      "a white truck": 0.0007,
+      "fire": 0.0
+     }
+    }
+   ],
+   "scene_graph": {
+    "caption": "Two white pickup trucks are stopped on a forest highway while a car burns further down the road under a large smoke plume.",
+    "objects": [
+     {
+      "id": 1,
+      "phrase": "white pickup truck, parked",
+      "attributes": {
+       "color": "white",
+       "type": "pickup",
+       "state": "parked"
+      },
+      "embedding_head": [
+       0.0504,
+       0.0501,
+       -0.0539,
+       0.0485
+      ],
+      "cos": {
+       "a white truck": 0.8159,
+       "fire": 0.1366
+      }
+     },
+     {
+      "id": 2,
+      "phrase": "white pickup truck with roof light bar",
+      "attributes": {
+       "color": "white",
+       "type": "pickup"
+      },
+      "embedding_head": [
+       0.0038,
+       0.0477,
+       -0.0413,
+       0.0397
+      ],
+      "cos": {
+       "a white truck": 0.7544,
+       "fire": 0.1727
+      }
+     },
+     {
+      "id": 3,
+      "phrase": "man in green shirt",
+      "attributes": {
+       "pose": "standing"
+      },
+      "embedding_head": [
+       0.028,
+       0.0365,
+       0.052,
+       -0.0307
+      ],
+      "cos": {
+       "a white truck": 0.0641,
+       "fire": 0.0717
+      }
+     },
+     {
+      "id": 4,
+      "phrase": "white sedan",
+      "attributes": {
+       "color": "white"
+      },
+      "embedding_head": [
+       0.0167,
+       0.0892,
+       -0.0258,
+       0.002
+      ],
+      "cos": {
+       "a white truck": 0.6229,
+       "fire": 0.2299
+      }
+     },
+     {
+      "id": 5,
+      "phrase": "car engulfed in flames",
+      "attributes": {
+       "state": "burning"
+      },
+      "embedding_head": [
+       0.0086,
+       0.0542,
+       -0.0229,
+       0.0849
+      ],
+      "cos": {
+       "a white truck": 0.2793,
+       "fire": 0.4773
+      }
+     },
+     {
+      "id": 6,
+      "phrase": "black smoke plume",
+      "attributes": {
+       "color": "black"
+      },
+      "embedding_head": [
+       0.041,
+       0.0452,
+       -0.0496,
+       -0.0067
+      ],
+      "cos": {
+       "a white truck": 0.1408,
+       "fire": 0.4414
+      }
+     },
+     {
+      "id": 7,
+      "phrase": "two-lane highway",
+      "attributes": {},
+      "embedding_head": [
+       0.0819,
+       0.011,
+       -0.0795,
+       0.0414
+      ],
+      "cos": {
+       "a white truck": 0.2959,
+       "fire": 0.1094
+      }
+     }
+    ],
+    "relations": [
+     {
+      "subject": 3,
+      "predicate": "standing next to",
+      "object": 1,
+      "predicate_embedding_head": [
+       -0.0833,
+       0.0718,
+       -0.0392,
+       0.0052
+      ],
+      "cos_to_next_to": 0.607
+     },
+     {
+      "subject": 1,
+      "predicate": "parked behind",
+      "object": 5,
+      "predicate_embedding_head": [
+       0.0887,
+       0.1422,
+       -0.0853,
+       0.0528
+      ],
+      "cos_to_next_to": 0.4491
+     },
+     {
+      "subject": 6,
+      "predicate": "rising from",
+      "object": 5,
+      "predicate_embedding_head": [
+       -0.0692,
+       0.0098,
+       0.0166,
+       0.0243
+      ],
+      "cos_to_next_to": 0.2941
+     },
+     {
+      "subject": 5,
+      "predicate": "on",
+      "object": 7,
+      "predicate_embedding_head": [
+       -0.0113,
+       -0.0071,
+       -0.0541,
+       0.0509
+      ],
+      "cos_to_next_to": 0.2971
+     }
+    ]
+   }
+  },
+  {
+   "file": "obersendling_10.jpg",
+   "width": 960,
+   "height": 720,
+   "funnel": {
+    "candidates": 3600,
+    "examined": 46,
+    "skipped_small": 8,
+    "skipped_overlap": 8,
+    "kept": 30,
+    "objectness_of_last_kept": 0.0573
+   },
+   "regions": [
+    {
+     "region_id": 0,
+     "bbox": [
+      0,
+      0,
+      960,
+      720
+     ],
+     "kind": "whole frame",
+     "area_frac": 1.0,
+     "embedding_head": [
+      -0.0004,
+      0.0089,
+      -0.0684,
+      -0.0211
+     ],
+     "cos": {
+      "a white truck": 0.1021,
+      "fire": 0.0767
+     },
+     "p": {
+      "a white truck": 0.0089,
+      "fire": 0.0006
+     }
+    },
+    {
+     "region_id": 1,
+     "bbox": [
+      0,
+      0,
+      480,
+      360
+     ],
+     "kind": "tile",
+     "area_frac": 0.25,
+     "embedding_head": [
+      0.0118,
+      -0.006,
+      -0.0399,
+      -0.0263
+     ],
+     "cos": {
+      "a white truck": 0.0902,
+      "fire": 0.0714
+     },
+     "p": {
+      "a white truck": 0.0024,
+      "fire": 0.0003
+     }
+    },
+    {
+     "region_id": 2,
+     "bbox": [
+      0,
+      360,
+      480,
+      720
+     ],
+     "kind": "tile",
+     "area_frac": 0.25,
+     "embedding_head": [
+      -0.0166,
+      0.0061,
+      -0.0683,
+      0.0044
+     ],
+     "cos": {
+      "a white truck": 0.0925,
+      "fire": 0.0913
+     },
+     "p": {
+      "a white truck": 0.0031,
+      "fire": 0.0027
+     }
+    },
+    {
+     "region_id": 3,
+     "bbox": [
+      480,
+      0,
+      960,
+      360
+     ],
+     "kind": "tile",
+     "area_frac": 0.25,
+     "embedding_head": [
+      -0.0014,
+      0.0091,
+      -0.078,
+      -0.0281
+     ],
+     "cos": {
+      "a white truck": 0.0698,
+      "fire": 0.08
+     },
+     "p": {
+      "a white truck": 0.0003,
+      "fire": 0.0008
+     }
+    },
+    {
+     "region_id": 4,
+     "bbox": [
+      480,
+      360,
+      960,
+      720
+     ],
+     "kind": "tile",
+     "area_frac": 0.25,
+     "embedding_head": [
+      -0.0046,
+      0.0176,
+      -0.0568,
+      0.0087
+     ],
+     "cos": {
+      "a white truck": 0.0705,
+      "fire": 0.0835
+     },
+     "p": {
+      "a white truck": 0.0003,
+      "fire": 0.0012
+     }
+    },
+    {
+     "region_id": 5,
+     "bbox": [
+      105,
+      10,
+      797,
+      601
+     ],
+     "kind": "proposal 1",
+     "area_frac": 0.5917,
+     "embedding_head": [
+      -0.0044,
+      0.0002,
+      -0.0568,
+      -0.0226
+     ],
+     "cos": {
+      "a white truck": 0.1022,
+      "fire": 0.0834
+     },
+     "p": {
+      "a white truck": 0.009,
+      "fire": 0.0011
+     }
+    },
+    {
+     "region_id": 6,
+     "bbox": [
+      100,
+      127,
+      366,
+      449
+     ],
+     "kind": "proposal 2",
+     "area_frac": 0.1239,
+     "embedding_head": [
+      -0.0051,
+      0.0096,
+      -0.0662,
+      -0.0162
+     ],
+     "cos": {
+      "a white truck": 0.0893,
+      "fire": 0.0506
+     },
+     "p": {
+      "a white truck": 0.0022,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 7,
+     "bbox": [
+      0,
+      278,
+      53,
+      342
+     ],
+     "kind": "proposal 3",
+     "area_frac": 0.0049,
+     "embedding_head": [
+      -0.0026,
+      0.0075,
+      -0.0049,
+      -0.0023
+     ],
+     "cos": {
+      "a white truck": 0.0571,
+      "fire": 0.0292
+     },
+     "p": {
+      "a white truck": 0.0001,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 8,
+     "bbox": [
+      804,
+      469,
+      960,
+      524
+     ],
+     "kind": "proposal 4",
+     "area_frac": 0.0124,
+     "embedding_head": [
+      -0.0013,
+      -0.005,
+      -0.0217,
+      -0.0099
+     ],
+     "cos": {
+      "a white truck": 0.0436,
+      "fire": 0.1017
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0085
+     }
+    },
+    {
+     "region_id": 9,
+     "bbox": [
+      196,
+      344,
+      276,
+      437
+     ],
+     "kind": "proposal 5",
+     "area_frac": 0.0108,
+     "embedding_head": [
+      -0.0232,
+      -0.0017,
+      -0.0365,
+      -0.0114
+     ],
+     "cos": {
+      "a white truck": 0.1043,
+      "fire": 0.0355
+     },
+     "p": {
+      "a white truck": 0.0113,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 10,
+     "bbox": [
+      248,
+      402,
+      289,
+      475
+     ],
+     "kind": "proposal 6",
+     "area_frac": 0.0043,
+     "embedding_head": [
+      -0.0139,
+      -0.0162,
+      -0.0296,
+      -0.0084
+     ],
+     "cos": {
+      "a white truck": 0.0947,
+      "fire": 0.0469
+     },
+     "p": {
+      "a white truck": 0.004,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 11,
+     "bbox": [
+      360,
+      445,
+      425,
+      545
+     ],
+     "kind": "proposal 7",
+     "area_frac": 0.0094,
+     "embedding_head": [
+      -0.0326,
+      -0.0132,
+      -0.0256,
+      -0.0342
+     ],
+     "cos": {
+      "a white truck": 0.0745,
+      "fire": 0.0296
+     },
+     "p": {
+      "a white truck": 0.0004,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 12,
+     "bbox": [
+      245,
+      372,
+      462,
+      536
+     ],
+     "kind": "proposal 8",
+     "area_frac": 0.0515,
+     "embedding_head": [
+      -0.0134,
+      0.0019,
+      -0.075,
+      -0.0171
+     ],
+     "cos": {
+      "a white truck": 0.0798,
+      "fire": 0.0884
+     },
+     "p": {
+      "a white truck": 0.0008,
+      "fire": 0.002
+     }
+    },
+    {
+     "region_id": 13,
+     "bbox": [
+      117,
+      129,
+      347,
+      187
+     ],
+     "kind": "proposal 9",
+     "area_frac": 0.0193,
+     "embedding_head": [
+      0.0158,
+      0.0049,
+      -0.0057,
+      -0.0227
+     ],
+     "cos": {
+      "a white truck": 0.0536,
+      "fire": 0.0441
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 14,
+     "bbox": [
+      444,
+      9,
+      523,
+      47
+     ],
+     "kind": "proposal 10",
+     "area_frac": 0.0043,
+     "embedding_head": [
+      -0.0195,
+      -0.0042,
+      -0.0235,
+      -0.0438
+     ],
+     "cos": {
+      "a white truck": 0.0141,
+      "fire": 0.0432
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 15,
+     "bbox": [
+      349,
+      22,
+      799,
+      446
+     ],
+     "kind": "proposal 11",
+     "area_frac": 0.276,
+     "embedding_head": [
+      -0.0083,
+      0.0108,
+      -0.0729,
+      -0.0087
+     ],
+     "cos": {
+      "a white truck": 0.0954,
+      "fire": 0.084
+     },
+     "p": {
+      "a white truck": 0.0043,
+      "fire": 0.0012
+     }
+    },
+    {
+     "region_id": 16,
+     "bbox": [
+      121,
+      326,
+      194,
+      430
+     ],
+     "kind": "proposal 12",
+     "area_frac": 0.011,
+     "embedding_head": [
+      -0.0231,
+      -0.0096,
+      -0.0344,
+      -0.0283
+     ],
+     "cos": {
+      "a white truck": 0.0788,
+      "fire": 0.0331
+     },
+     "p": {
+      "a white truck": 0.0007,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 17,
+     "bbox": [
+      397,
+      499,
+      508,
+      617
+     ],
+     "kind": "proposal 13",
+     "area_frac": 0.0189,
+     "embedding_head": [
+      -0.0069,
+      -0.0134,
+      -0.0416,
+      -0.0012
+     ],
+     "cos": {
+      "a white truck": 0.0725,
+      "fire": 0.0866
+     },
+     "p": {
+      "a white truck": 0.0003,
+      "fire": 0.0016
+     }
+    },
+    {
+     "region_id": 18,
+     "bbox": [
+      117,
+      300,
+      277,
+      445
+     ],
+     "kind": "proposal 14",
+     "area_frac": 0.0336,
+     "embedding_head": [
+      -0.0239,
+      0.0073,
+      -0.0695,
+      0.0139
+     ],
+     "cos": {
+      "a white truck": 0.092,
+      "fire": 0.0464
+     },
+     "p": {
+      "a white truck": 0.0029,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 19,
+     "bbox": [
+      516,
+      429,
+      657,
+      607
+     ],
+     "kind": "proposal 15",
+     "area_frac": 0.0363,
+     "embedding_head": [
+      -0.0145,
+      -0.0032,
+      -0.0524,
+      -0.008
+     ],
+     "cos": {
+      "a white truck": 0.0481,
+      "fire": 0.0807
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0009
+     }
+    },
+    {
+     "region_id": 20,
+     "bbox": [
+      128,
+      398,
+      227,
+      443
+     ],
+     "kind": "proposal 16",
+     "area_frac": 0.0064,
+     "embedding_head": [
+      -0.019,
+      0.0057,
+      -0.0462,
+      -0.0039
+     ],
+     "cos": {
+      "a white truck": 0.0627,
+      "fire": 0.0403
+     },
+     "p": {
+      "a white truck": 0.0001,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 21,
+     "bbox": [
+      367,
+      459,
+      405,
+      531
+     ],
+     "kind": "proposal 17",
+     "area_frac": 0.004,
+     "embedding_head": [
+      -0.0033,
+      -0.0066,
+      -0.0121,
+      0.0054
+     ],
+     "cos": {
+      "a white truck": 0.0807,
+      "fire": 0.0296
+     },
+     "p": {
+      "a white truck": 0.0009,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 22,
+     "bbox": [
+      936,
+      119,
+      958,
+      240
+     ],
+     "kind": "proposal 18",
+     "area_frac": 0.0039,
+     "embedding_head": [
+      -0.0078,
+      -0.0026,
+      0.0049,
+      -0.0213
+     ],
+     "cos": {
+      "a white truck": 0.0376,
+      "fire": 0.0628
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0001
+     }
+    },
+    {
+     "region_id": 23,
+     "bbox": [
+      354,
+      363,
+      419,
+      407
+     ],
+     "kind": "proposal 19",
+     "area_frac": 0.0041,
+     "embedding_head": [
+      -0.0166,
+      -0.0202,
+      -0.017,
+      -0.048
+     ],
+     "cos": {
+      "a white truck": 0.0305,
+      "fire": 0.0659
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0002
+     }
+    },
+    {
+     "region_id": 24,
+     "bbox": [
+      637,
+      488,
+      787,
+      584
+     ],
+     "kind": "proposal 20",
+     "area_frac": 0.0208,
+     "embedding_head": [
+      -0.0196,
+      0.0072,
+      -0.0431,
+      -0.0201
+     ],
+     "cos": {
+      "a white truck": 0.0596,
+      "fire": 0.0725
+     },
+     "p": {
+      "a white truck": 0.0001,
+      "fire": 0.0003
+     }
+    },
+    {
+     "region_id": 25,
+     "bbox": [
+      637,
+      451,
+      770,
+      525
+     ],
+     "kind": "proposal 21",
+     "area_frac": 0.0142,
+     "embedding_head": [
+      -0.024,
+      0.0014,
+      -0.0415,
+      -0.0265
+     ],
+     "cos": {
+      "a white truck": 0.0545,
+      "fire": 0.0816
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0009
+     }
+    },
+    {
+     "region_id": 26,
+     "bbox": [
+      583,
+      291,
+      807,
+      430
+     ],
+     "kind": "proposal 22",
+     "area_frac": 0.045,
+     "embedding_head": [
+      -0.0209,
+      0.0052,
+      -0.0606,
+      -0.0285
+     ],
+     "cos": {
+      "a white truck": 0.0579,
+      "fire": 0.0798
+     },
+     "p": {
+      "a white truck": 0.0001,
+      "fire": 0.0008
+     }
+    },
+    {
+     "region_id": 27,
+     "bbox": [
+      390,
+      422,
+      463,
+      533
+     ],
+     "kind": "proposal 23",
+     "area_frac": 0.0117,
+     "embedding_head": [
+      -0.0322,
+      -0.004,
+      -0.0369,
+      -0.0045
+     ],
+     "cos": {
+      "a white truck": 0.0682,
+      "fire": 0.054
+     },
+     "p": {
+      "a white truck": 0.0002,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 28,
+     "bbox": [
+      257,
+      386,
+      327,
+      475
+     ],
+     "kind": "proposal 24",
+     "area_frac": 0.009,
+     "embedding_head": [
+      -0.0216,
+      -0.0133,
+      -0.0409,
+      -0.0255
+     ],
+     "cos": {
+      "a white truck": 0.0687,
+      "fire": 0.0642
+     },
+     "p": {
+      "a white truck": 0.0002,
+      "fire": 0.0001
+     }
+    },
+    {
+     "region_id": 29,
+     "bbox": [
+      604,
+      377,
+      798,
+      434
+     ],
+     "kind": "proposal 25",
+     "area_frac": 0.016,
+     "embedding_head": [
+      0.0045,
+      0.0017,
+      -0.0348,
+      -0.0292
+     ],
+     "cos": {
+      "a white truck": 0.047,
+      "fire": 0.0643
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0001
+     }
+    },
+    {
+     "region_id": 30,
+     "bbox": [
+      600,
+      377,
+      805,
+      574
+     ],
+     "kind": "proposal 26",
+     "area_frac": 0.0584,
+     "embedding_head": [
+      -0.0134,
+      -0.0017,
+      -0.051,
+      -0.0233
+     ],
+     "cos": {
+      "a white truck": 0.0578,
+      "fire": 0.0826
+     },
+     "p": {
+      "a white truck": 0.0001,
+      "fire": 0.0011
+     }
+    },
+    {
+     "region_id": 31,
+     "bbox": [
+      322,
+      410,
+      412,
+      509
+     ],
+     "kind": "proposal 27",
+     "area_frac": 0.0129,
+     "embedding_head": [
+      -0.0326,
+      -0.0143,
+      -0.0289,
+      -0.0469
+     ],
+     "cos": {
+      "a white truck": 0.0731,
+      "fire": 0.0536
+     },
+     "p": {
+      "a white truck": 0.0004,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 32,
+     "bbox": [
+      811,
+      200,
+      827,
+      451
+     ],
+     "kind": "proposal 28",
+     "area_frac": 0.0058,
+     "embedding_head": [
+      0.004,
+      -0.0002,
+      -0.0148,
+      -0.0033
+     ],
+     "cos": {
+      "a white truck": 0.0076,
+      "fire": 0.0532
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0
+     }
+    },
+    {
+     "region_id": 33,
+     "bbox": [
+      6,
+      339,
+      957,
+      719
+     ],
+     "kind": "proposal 29",
+     "area_frac": 0.5228,
+     "embedding_head": [
+      -0.0126,
+      0.0068,
+      -0.0604,
+      -0.0012
+     ],
+     "cos": {
+      "a white truck": 0.0897,
+      "fire": 0.0886
+     },
+     "p": {
+      "a white truck": 0.0023,
+      "fire": 0.002
+     }
+    },
+    {
+     "region_id": 34,
+     "bbox": [
+      441,
+      8,
+      718,
+      62
+     ],
+     "kind": "proposal 30",
+     "area_frac": 0.0216,
+     "embedding_head": [
+      -0.0059,
+      0.011,
+      -0.0218,
+      -0.0238
+     ],
+     "cos": {
+      "a white truck": 0.0353,
+      "fire": 0.0624
+     },
+     "p": {
+      "a white truck": 0.0,
+      "fire": 0.0001
+     }
+    }
+   ],
+   "scene_graph": {
+    "caption": "A burnt-out dump truck with a blue body stands on a gravel lot beside debris.",
+    "objects": [
+     {
+      "id": 1,
+      "phrase": "burnt-out dump truck",
+      "attributes": {
+       "state": "burnt",
+       "color": "rust"
+      },
+      "embedding_head": [
+       0.0367,
+       0.0335,
+       0.0171,
+       -0.0062
+      ],
+      "cos": {
+       "a white truck": 0.5362,
+       "fire": 0.3401
+      }
+     },
+     {
+      "id": 2,
+      "phrase": "blue dump body",
+      "attributes": {
+       "color": "blue"
+      },
+      "embedding_head": [
+       -0.065,
+       0.0235,
+       0.0584,
+       -0.0499
+      ],
+      "cos": {
+       "a white truck": 0.2053,
+       "fire": 0.2084
+      }
+     },
+     {
+      "id": 3,
+      "phrase": "pile of white ash and debris",
+      "attributes": {
+       "color": "white"
+      },
+      "embedding_head": [
+       -0.0227,
+       0.0539,
+       0.0365,
+       0.0647
+      ],
+      "cos": {
+       "a white truck": 0.3163,
+       "fire": 0.2217
+      }
+     },
+     {
+      "id": 4,
+      "phrase": "spare tyre",
+      "attributes": {},
+      "embedding_head": [
+       0.0412,
+       0.0937,
+       -0.0578,
+       -0.0288
+      ],
+      "cos": {
+       "a white truck": 0.2861,
+       "fire": 0.133
+      }
+     }
+    ],
+    "relations": [
+     {
+      "subject": 2,
+      "predicate": "mounted on",
+      "object": 1,
+      "predicate_embedding_head": [
+       -0.0485,
+       0.0771,
+       -0.0758,
+       0.0078
+      ],
+      "cos_to_next_to": 0.2531
+     },
+     {
+      "subject": 3,
+      "predicate": "lying in front of",
+      "object": 1,
+      "predicate_embedding_head": [
+       0.0361,
+       0.0388,
+       -0.0374,
+       0.0423
+      ],
+      "cos_to_next_to": 0.4503
+     },
+     {
+      "subject": 4,
+      "predicate": "leaning against",
+      "object": 1,
+      "predicate_embedding_head": [
+       -0.0161,
+       0.0267,
+       -0.1341,
+       -0.0097
+      ],
+      "cos_to_next_to": 0.2507
+     }
+    ]
+   }
+  }
+ ],
+ "plan": {
+  "must": [
+   "a white truck",
+   "fire"
+  ],
+  "must_not": [],
+  "relations": [],
+  "metadata": {},
+  "since_days": null,
+  "op": "find"
+ },
+ "plan_relation": {
+  "must": [
+   "a white truck",
+   "fire"
+  ],
+  "must_not": [],
+  "relations": [
+   {
+    "subject": "a white truck",
+    "predicate": "next to",
+    "object": "fire"
+   }
+  ],
+  "metadata": {},
+  "since_days": null,
+  "op": "find"
+ },
+ "phrase_vectors": {
+  "a white truck": {
+   "siglip_head": [
+    0.0053,
+    0.0146,
+    0.0061,
+    0.0095
+   ],
+   "minilm_head": [
+    0.0463,
+    0.0203,
+    -0.0354,
+    0.0106
+   ]
+  },
+  "fire": {
+   "siglip_head": [
+    -0.0011,
+    -0.0126,
+    0.0049,
+    -0.01
+   ],
+   "minilm_head": [
+    0.0039,
+    0.0511,
+    -0.0314,
+    0.078
+   ]
+  }
+ },
+ "region_cos_min": 0.1032,
+ "logit_scale": 109.894,
+ "logit_bias": -15.933,
+ "object_cos": 0.6,
+ "region_p": 0.01,
+ "sql": {
+  "plain": "WITH scored AS (\n                SELECT i.image_id, i.uri, i.captured_at, (SELECT MAX(1 - VECTOR_DISTANCE(r.embedding, :v0, COSINE))\n                         FROM image_region r WHERE r.image_id = i.image_id) AS r0,\n                        (SELECT MAX(1 - VECTOR_DISTANCE(o.phrase_embedding, VECTOR_EMBEDDING(ALL_MINILM_L12_V2 USING :p0 AS data), COSINE))\n                         FROM image_object o WHERE o.image_id = i.image_id) AS o0, (SELECT MAX(1 - VECTOR_DISTANCE(r.embedding, :v1, COSINE))\n                         FROM image_region r WHERE r.image_id = i.image_id) AS r1,\n                        (SELECT MAX(1 - VECTOR_DISTANCE(o.phrase_embedding, VECTOR_EMBEDDING(ALL_MINILM_L12_V2 USING :p1 AS data), COSINE))\n                         FROM image_object o WHERE o.image_id = i.image_id) AS o1\n                FROM image i WHERE 1 = 1)\n              SELECT image_id, uri FROM scored\n              WHERE (NVL(r0, -1) >= :rmin OR NVL(o0, -1) >= :omin) AND (NVL(r1, -1) >= :rmin OR NVL(o1, -1) >= :omin)\n              ORDER BY LEAST(NVL(r0, -1), NVL(r1, -1)) DESC FETCH FIRST 20 ROWS ONLY",
+  "plain_binds": {
+   "rmin": 0.10316755315256489,
+   "omin": 0.6,
+   "v0": "<vector of 1152 floats>",
+   "p0": "a white truck",
+   "v1": "<vector of 1152 floats>",
+   "p1": "fire"
+  },
+  "relation": "WITH scored AS (\n                SELECT i.image_id, i.uri, i.captured_at, (SELECT MAX(1 - VECTOR_DISTANCE(r.embedding, :v0, COSINE))\n                         FROM image_region r WHERE r.image_id = i.image_id) AS r0,\n                        (SELECT MAX(1 - VECTOR_DISTANCE(o.phrase_embedding, VECTOR_EMBEDDING(ALL_MINILM_L12_V2 USING :p0 AS data), COSINE))\n                         FROM image_object o WHERE o.image_id = i.image_id) AS o0, (SELECT MAX(1 - VECTOR_DISTANCE(r.embedding, :v1, COSINE))\n                         FROM image_region r WHERE r.image_id = i.image_id) AS r1,\n                        (SELECT MAX(1 - VECTOR_DISTANCE(o.phrase_embedding, VECTOR_EMBEDDING(ALL_MINILM_L12_V2 USING :p1 AS data), COSINE))\n                         FROM image_object o WHERE o.image_id = i.image_id) AS o1\n                FROM image i WHERE EXISTS (\n            SELECT 1 FROM image_relation rel\n            JOIN image_object s ON s.image_id = rel.image_id AND s.object_id = rel.subject_id\n            JOIN image_object o ON o.image_id = rel.image_id AND o.object_id = rel.object_id\n            WHERE rel.image_id = i.image_id\n              AND 1 - VECTOR_DISTANCE(s.phrase_embedding, VECTOR_EMBEDDING(ALL_MINILM_L12_V2 USING :rs0 AS data), COSINE) >= :omin\n              AND 1 - VECTOR_DISTANCE(o.phrase_embedding, VECTOR_EMBEDDING(ALL_MINILM_L12_V2 USING :ro0 AS data), COSINE) >= :omin\n              AND 1 - VECTOR_DISTANCE(rel.predicate_embedding, VECTOR_EMBEDDING(ALL_MINILM_L12_V2 USING :rp0 AS data), COSINE) >= :omin))\n              SELECT image_id, uri FROM scored\n              WHERE (NVL(r0, -1) >= :rmin OR NVL(o0, -1) >= :omin) AND (NVL(r1, -1) >= :rmin OR NVL(o1, -1) >= :omin)\n              ORDER BY LEAST(NVL(r0, -1), NVL(r1, -1)) DESC FETCH FIRST 20 ROWS ONLY",
+  "relation_binds": {
+   "rmin": 0.10316755315256489,
+   "omin": 0.6,
+   "v0": "<vector of 1152 floats>",
+   "p0": "a white truck",
+   "v1": "<vector of 1152 floats>",
+   "p1": "fire",
+   "rs0": "a white truck",
+   "ro0": "fire",
+   "rp0": "next to"
+  }
+ }
+}
